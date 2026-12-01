@@ -74,5 +74,22 @@ public class CamaraTest {
 
         assertTrue(rayo.direccion().y() < 0);
     }
+    
+    // Prueba que verifica que todos los rayos generados para una imagen de 4 x 3 tengan vectores de dirección con magnitud igual a 1
+    @Test
+    public void todosLosRayosTienenDireccionUnitaria() {
+        Camara camara = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            60, 4, 3
+        );
+
+        for (int j = 0; j < 3; j++) {
+            for (int i = 0; i < 4; i++) {
+                Rayo rayo = camara.rayo(i, j);
+                assertEquals(1.0, rayo.direccion().magnitud(), E);
+            }
+        }
+    }
 }
   
