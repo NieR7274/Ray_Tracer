@@ -60,5 +60,19 @@ public class CamaraTest {
 
         assertTrue(rayo.direccion().y() > 0);
     }
+    
+    // Prueba que verifica que un rayo que sale de la parte inferior de la imagen tenga componente Y negativa
+    @Test
+    public void rayoInferiorApuntaHaciaAbajo() {
+        Camara camara = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            60, 3, 3
+        );
+
+        Rayo rayo = camara.rayo(1, 2);
+
+        assertTrue(rayo.direccion().y() < 0);
+    }
 }
   
