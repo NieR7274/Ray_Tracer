@@ -1,12 +1,26 @@
 package mx.unam.ciencias;
 
+/**
+ * Representa una camara que genera rayos para cada pixel.
+ */
+ 
 public class Camara {
     private final Vector3 origen;
     private final Vector3 adelante, derecha, arriba;
     private final double mitadAncho, mitadAlto;
     private final int ancho, alto;
 
-    public Camara(Vector3 posicion, Vector3 miraA, double fovGrados, int ancho, int alto) {
+    public Camara(Vector3 posicion, Vector3 miraA, double fovGrados,int ancho, int alto) {
+        if (posicion == null || miraA == null) {
+            throw new IllegalArgumentException("La posicion y miraA no pueden ser nulas.");
+        }
+        if (ancho <= 0 || alto <= 0) {
+            throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
+        }
+        if (!Double.isFinite(fovGrados) || fovGrados <= 0 || fovGrados >= 180) {
+            throw new IllegalArgumentException("El FOV debe estar entre 0 y 180 grados.");
+        }
+        
         this.origen = posicion;
         this.ancho = ancho;
         this.alto = alto;
