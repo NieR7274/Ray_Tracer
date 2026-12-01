@@ -36,14 +36,20 @@ public class Camara {
 
     // Rayo que sale de la camara y pasa por el centro del pixel (i, j)
     public Rayo rayo(int i, int j) {
-        double px = (2.0 * (i + 0.5) / ancho - 1) * mitadAncho;
-        double py = (1 - 2.0 * (j + 0.5) / alto) * mitadAlto;
+        if (i < 0 || i >= ancho || j < 0 || j >= alto) {
+            throw new IndexOutOfBoundsException("El pixel esta fuera de la imagen.");
+        }
+
+        double px = (2.0 * (i + 0.5) / ancho - 1.0) * mitadAncho;
+        double py = (1.0 - 2.0 * (j + 0.5) / alto) * mitadAlto;
 
         Vector3 desplazamiento = Vector3.sumar(
-                Vector3.multiplicar(px, derecha),
-                Vector3.multiplicar(py, arriba));
+            Vector3.multiplicar(px, derecha),
+            Vector3.multiplicar(py, arriba)
+        );
         Vector3 direccion = Vector3.vectorUnitario(
-                Vector3.sumar(adelante, desplazamiento));
+            Vector3.sumar(adelante, desplazamiento)
+        );
 
         return new Rayo(origen, direccion);
     }
