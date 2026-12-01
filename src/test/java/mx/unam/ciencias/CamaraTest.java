@@ -28,5 +28,23 @@ public class CamaraTest {
         assertEquals(0.0, rayo.direccion().y(), E);
         assertEquals(-1.0, rayo.direccion().z(), E);
     }
+    
+    // Prueba que verifica que los rayos que salen de los extremos horizonatles de la imagen apunten hacia lados opuestos.
+    @Test
+    public void rayosDeLosLadosTienenDireccionesDistintas() {
+        Camara camara = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            90, 3, 3
+        );
+
+        Rayo izquierda = camara.rayo(0, 1);
+        Rayo derecha = camara.rayo(2, 1);
+
+        assertTrue(izquierda.direccion().x() < 0);
+        assertTrue(derecha.direccion().x() > 0);
+        assertEquals(1.0, izquierda.direccion().magnitud(), E);
+        assertEquals(1.0, derecha.direccion().magnitud(), E);
+    }
 }
   
