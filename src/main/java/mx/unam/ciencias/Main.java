@@ -1,24 +1,35 @@
 package mx.unam.ciencias;
 
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        int ancho = 400, alto = 225;
 
-        Camara camara = new Camara(
-                new Vector3(0, 1, 3), new Vector3(0, 0, -3), 60, ancho, alto);
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            mostrarFormato();
+            return;
+        }
 
-        Escena escena = new Escena(
-                List.of(
-                    new Esfera(new Vector3(0, 0, -3), 1, new Vector3(0.9, 0.3, 0.2)),
-                    new Plano(new Vector3(0, -1, 0), new Vector3(0, 1, 0),
-                              new Vector3(0.8, 0.8, 0.8))),
-                List.of(new Luz(new Vector3(5, 5, 0), 1.0)),
-                new Vector3(0.6, 0.8, 1.0),
-                0.1);
+        try {
+            // Leemos el JSON una sola vez.
+            LectorEscena lector = LectorEscena.leer(Path.of(args[0]));
 
-        Vector3[] pixeles = Renderizador.renderizar(escena, camara, ancho, alto);
-        EscritorPPM.escribir("salida.ppm", pixeles, ancho, alto);
+            // Obtenemos los datos que necesita el renderizador.
+            Vector3[] pixeles = Renderizador.renderizar(
+                lector.escena(), lector.camara(), lector.ancho(), lector.alto()
+            );
+
+            // Guardamos el resultado en formato PPM.
+            EscritorPPM.escribir(args[1], pixeles, lector.ancho(), lector.alto());
+
+            System.out.println("Imagen generada correctamente: " + args[1]);
+        } catch (IOException | IllegalArgumentException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+
+    private static void mostrarFormato() {
+        System.err.println("El formato es: java -jar target/raytracer.jar escena.json salida.ppm");
     }
 }
