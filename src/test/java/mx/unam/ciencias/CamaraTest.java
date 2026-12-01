@@ -91,5 +91,29 @@ public class CamaraTest {
             }
         }
     }
+    
+    // Prueba que verifica que una cámara con un FOV mayor genere rayos con una mayor desviación horizontal respecto a la dirección central. Es decir los rayos de los extremos horizontales se separen más de la dirección central al aumentar el FOV.
+    @Test
+    public void fovMayorProduceMayorDesviacionHorizontal() {
+        Camara camara60 = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            60, 3, 3
+        );
+        Camara camara90 = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            90, 3, 3
+        );
+
+        double componenteIzquierda60 = Math.abs(
+            camara60.rayo(0, 1).direccion().x()
+        );
+        double componenteIzquierda90 = Math.abs(
+            camara90.rayo(0, 1).direccion().x()
+        );
+
+        assertTrue(componenteIzquierda90 > componenteIzquierda60);
+    }
 }
   
