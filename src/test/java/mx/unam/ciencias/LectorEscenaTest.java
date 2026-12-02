@@ -1,0 +1,87 @@
+package mx.unam.ciencias;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/**
+ * Pruebas para comprobar la lectura y validacion
+ * de archivos JSON de una escena.
+ */
+public class LectorEscenaTest {
+
+    @TempDir
+    Path directorioTemporal;
+
+    private static final String JSON_VALIDO = """
+        {
+            "imagen": {
+                "ancho": 3,
+                "alto": 3
+            },
+            "camara": {
+                "posicion": [0, 0, 0],
+                "mira_a": [0, 0, -1],
+                "fov": 60
+            },
+            "fondo": [0.6, 0.8, 1.0],
+            "luz_ambiental": 0.1,
+            "luces": [
+                {
+                    "posicion": [5, 5, 0],
+                    "intensidad": 1.0
+                }
+            ],
+            "objetos": [
+                {
+                    "tipo": "esfera",
+                    "centro": [0, 0, -3],
+                    "radio": 1,
+                    "color": [0.9, 0.3, 0.2]
+                },
+                {
+                    "tipo": "plano",
+                    "punto": [0, -1, 0],
+                    "normal": [0, 1, 0],
+                    "color": [0.8, 0.8, 0.8]
+                }
+            ]
+        }
+        """;
+
+    /**
+     * Crea un archivo JSON temporal con la información de escena.
+     *
+     * @param texto que se escribira en el archivo.
+     * @return ruta del archivo creado.
+     * @throws IOException si ocurre un error al escribir el archivo.
+     */
+    private Path crearArchivo(String contenido) throws IOException {
+        Path archivo = directorioTemporal.resolve("escena.json");
+        Files.writeString(archivo, contenido);
+        return archivo;
+    }
+
+    /**
+     * Prueba que comprueba que se pueda leer un archivo JSON valido
+     * y construir correctamente los elementos principales de la escena.
+     */
+    @Test
+    public void leeEscenaValida() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
+        assertNotNull(lector.escena());
+        assertNotNull(lector.camara());
+        assertEquals(3, lector.ancho());
+        assertEquals(3, lector.alto());
+    }
+}
+
