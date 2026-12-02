@@ -105,5 +105,17 @@ public class LectorEscenaTest {
         assertEquals(0.0, rayo.direccion().y(), 1e-6);
         assertEquals(-1.0, rayo.direccion().z(), 1e-6);
     }
+    
+    // Prueba que comprueba que se carguen las luces y sus propiedades con los datos del archivo JSON.
+    @Test
+    public void leeLuces() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
+        assertEquals(1, lector.escena().luces().size());
+        assertEquals(5.0, lector.escena().luces().get(0).posicion().x());
+        assertEquals(1.0, lector.escena().luces().get(0).intensidad());
+    }
 }
 
