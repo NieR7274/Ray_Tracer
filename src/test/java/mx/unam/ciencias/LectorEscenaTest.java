@@ -68,10 +68,7 @@ public class LectorEscenaTest {
         return archivo;
     }
 
-    /**
-     * Prueba que comprueba que se pueda leer un archivo JSON valido
-     * y construir correctamente los elementos principales de la escena.
-     */
+    // Prueba que comprueba que se pueda leer un archivo JSON valido y construir correctamente los elementos principales de la escena.
     @Test
     public void leeEscenaValida() throws IOException {
         Path archivo = crearArchivo(JSON_VALIDO);
@@ -80,6 +77,17 @@ public class LectorEscenaTest {
 
         assertNotNull(lector.escena());
         assertNotNull(lector.camara());
+        assertEquals(3, lector.ancho());
+        assertEquals(3, lector.alto());
+    }
+    
+    // Prueba que comprueba que se obtengan correctamente las dimensiones de la imagen del JSON.
+    @Test
+    public void leeDimensionesImagen() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
         assertEquals(3, lector.ancho());
         assertEquals(3, lector.alto());
     }
