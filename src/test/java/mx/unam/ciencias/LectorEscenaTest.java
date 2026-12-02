@@ -181,5 +181,21 @@ public class LectorEscenaTest {
         catch (IOException e) {
         }
     }
+    
+    // Prueba que comprueba que de error un archivo al que le falta una propiedad obligatoria de la escena.
+    @Test
+    public void faltaPropiedadObligatoria() throws IOException {
+        String json = JSON_VALIDO.replace("\"fondo\": [0.6, 0.8, 1.0],","");
+        
+        Path archivo = crearArchivo(json);
+        
+        try {
+          LectorEscena.leer(archivo);
+          fail("Se esperaba una IllegalArgumentException por faltar una propiedad.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
+
 }
 
