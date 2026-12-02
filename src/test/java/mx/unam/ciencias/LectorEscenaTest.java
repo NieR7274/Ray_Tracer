@@ -168,5 +168,18 @@ public class LectorEscenaTest {
         catch (IOException e) {
         }
     }
+    
+    // Prueba que comprueba que se detecte un archivo que no tenga una estructura JSON valida.
+    @Test 
+    public void jsonFormatoInvalido() throws IOException {
+        Path archivo = crearArchivo("{ \"imagen\": ");
+
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IOException por el JSON con formato invalido.");
+        } 
+        catch (IOException e) {
+        }
+    }
 }
 
