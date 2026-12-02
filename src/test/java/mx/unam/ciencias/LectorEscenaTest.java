@@ -134,5 +134,26 @@ public class LectorEscenaTest {
         assertEquals(0.3, interseccion.get().color().y(), 1e-6);
         assertEquals(0.2, interseccion.get().color().z(), 1e-6);
     }
+    
+    // Prueba que comprueba que se cargue el plano de la escena verificando que un rayo dirigido hacia abajo lo intersecte.
+    @Test
+    public void leePlano() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
+        Rayo rayo = new Rayo(
+            new Vector3(0, 0, 0),
+            new Vector3(0, -1, 0)
+        );
+
+        Optional<Interseccion> interseccion =
+            lector.escena().masCercana(rayo, 0.001, Double.POSITIVE_INFINITY);
+
+        assertTrue(interseccion.isPresent());
+        assertEquals(0.8, interseccion.get().color().x(), 1e-6);
+        assertEquals(0.8, interseccion.get().color().y(), 1e-6);
+        assertEquals(0.8, interseccion.get().color().z(), 1e-6);
+    }
 }
 
