@@ -91,5 +91,19 @@ public class LectorEscenaTest {
         assertEquals(3, lector.ancho());
         assertEquals(3, lector.alto());
     }
+    
+    // Prueba que comprueba que la camara se construya con los datos del JSON y genere un rayo central en la direccion correcta.
+    @Test
+    public void leeCamara() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
+        Rayo rayo = lector.camara().rayo(1, 1);
+
+        assertEquals(0.0, rayo.direccion().x(), 1e-6);
+        assertEquals(0.0, rayo.direccion().y(), 1e-6);
+        assertEquals(-1.0, rayo.direccion().z(), 1e-6);
+    }
 }
 
