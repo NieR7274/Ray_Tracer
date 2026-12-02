@@ -190,8 +190,8 @@ public class LectorEscenaTest {
         Path archivo = crearArchivo(json);
         
         try {
-          LectorEscena.leer(archivo);
-          fail("Se esperaba una IllegalArgumentException por faltar una propiedad.");
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por faltar una propiedad.");
         } 
         catch (IllegalArgumentException e) {
         }
@@ -205,8 +205,23 @@ public class LectorEscenaTest {
         Path archivo = crearArchivo(json);
 
         try {
-          LectorEscena.leer(archivo);
-          fail("Se esperaba una IllegalArgumentException por dimensiones invalidas.");
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por dimensiones invalidas.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
+    
+    // Prueba que comprueba que dé error una esfera cuyo radio no sea positivo.
+    @Test
+    public void radioInvalido() throws IOException {
+        String json = JSON_VALIDO.replace("\"radio\": 1","\"radio\": -1");
+        
+        Path archivo = crearArchivo(json);
+
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por radio invalido.");
         } 
         catch (IllegalArgumentException e) {
         }
