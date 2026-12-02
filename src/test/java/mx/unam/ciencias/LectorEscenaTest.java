@@ -117,5 +117,22 @@ public class LectorEscenaTest {
         assertEquals(5.0, lector.escena().luces().get(0).posicion().x());
         assertEquals(1.0, lector.escena().luces().get(0).intensidad());
     }
+    
+    // Prueba que comprueba que se carguen las figuras de la escena verificando la interseccion de un rayo con la esfera.
+    @Test
+    public void leeEsfera() throws IOException {
+        Path archivo = crearArchivo(JSON_VALIDO);
+
+        LectorEscena lector = LectorEscena.leer(archivo);
+
+        Rayo rayo = lector.camara().rayo(1, 1);
+        Optional<Interseccion> interseccion =
+            lector.escena().masCercana(rayo, 0.001, Double.POSITIVE_INFINITY);
+
+        assertTrue(interseccion.isPresent());
+        assertEquals(0.9, interseccion.get().color().x(), 1e-6);
+        assertEquals(0.3, interseccion.get().color().y(), 1e-6);
+        assertEquals(0.2, interseccion.get().color().z(), 1e-6);
+    }
 }
 
