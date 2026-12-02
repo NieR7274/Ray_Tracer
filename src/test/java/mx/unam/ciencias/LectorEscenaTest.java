@@ -155,5 +155,18 @@ public class LectorEscenaTest {
         assertEquals(0.8, interseccion.get().color().y(), 1e-6);
         assertEquals(0.8, interseccion.get().color().z(), 1e-6);
     }
+    
+    // Prueba que comprueba que se produzca una excepcion si se intenta leer un archivo que no existe.
+    @Test
+    public void archivoInexistente() {
+        Path archivo = directorioTemporal.resolve("inexistente.json");
+
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IOException porque el archivo no existe.");
+        } 
+        catch (IOException e) {
+        }
+    }
 }
 
