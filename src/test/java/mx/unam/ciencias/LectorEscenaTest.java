@@ -196,6 +196,21 @@ public class LectorEscenaTest {
         catch (IllegalArgumentException e) {
         }
     }
+    
+    // Prueba que comprueba que se rechacen dimensiones de imagen que no sean positivas.
+    @Test
+    public void dimensionesInvalidas() throws IOException {
+        String json = JSON_VALIDO.replace("\"ancho\": 3", "\"ancho\": 0");
+
+        Path archivo = crearArchivo(json);
+
+        try {
+          LectorEscena.leer(archivo);
+          fail("Se esperaba una IllegalArgumentException por dimensiones invalidas.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
 
 }
 
