@@ -226,6 +226,20 @@ public class LectorEscenaTest {
         catch (IllegalArgumentException e) {
         }
     }
+    
+    // Prueba que comprueba que genere un error un objeto cuyo tipo no esté definido por el lector de escenas.
+    @Test
+    public void tipoDeObjetoDesconocido() throws IOException {
+        String json = JSON_VALIDO.replace("\"tipo\": \"esfera\"","\"tipo\": \"cono\"");
 
+        Path archivo = crearArchivo(json);
+
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por tipo de objeto desconocido.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
 }
 
