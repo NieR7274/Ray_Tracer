@@ -55,4 +55,30 @@ public class EsferaTest {
 
         assertTrue(resultado.isEmpty(), "No debe detectar objetos detras del origen del rayo");
     }
+
+    // prueba cuando el rayo empieza adentro de la esfera, descarta el choque de atras porque t es negativo y agarra la salida de adelante que si es positiva
+    @Test
+    public void testRayoDentroDeLaEsfera() {
+        // Esfera centrada en el origen con radio 2
+        Esfera esfera = new Esfera(new Vector3(0, 0, 0), 2.0, new Vector3(1, 0, 0));
+        // Rayo nace en el centro y apunta hacia -Z
+        Rayo rayo = new Rayo(new Vector3(0, 0, 0), new Vector3(0, 0, -1));
+
+        Optional<Interseccion> resultado = esfera.intersectar(rayo, 0.001, Double.POSITIVE_INFINITY);
+
+        assertTrue(resultado.isPresent(), "Debe detectar la salida frontal de la esfera");
+        // t1 = -2.0 se descarta; debe devolver t2 = 2.0
+        assertEquals(2.0, resultado.get().t(), E);
+    }
+
+    @Test
+    public void testInterseccionFueraDeRangoTMax() {
+        // Esfera a distancia t = 4.0, pero tMax es 3.0 
+        Esfera esfera = new Esfera(new Vector3(0, 0, -5), 1.0, new Vector3(1, 0, 0));
+        Rayo rayo = new Rayo(new Vector3(0, 0, 0), new Vector3(0, 0, -1));
+
+        Optional<Interseccion> resultado = esfera.intersectar(rayo, 0.001, 3.0);
+
+        assertTrue(resultado.isEmpty(), "No debe detectar intersecciones mas alla de tMax");
+    }
 }
