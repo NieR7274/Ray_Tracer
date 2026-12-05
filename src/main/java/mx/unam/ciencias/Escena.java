@@ -1,33 +1,49 @@
 package mx.unam.ciencias;
 
 import java.util.List;
+import java.util.Optional;
 
-/** Contiene todos los datos necesarios para crear una escena. */
 public class Escena {
-    private final int ancho;
-    private final int alto;
-    private final Camara camara;
+    private final List<Figura> figuras;
+    private final List<Luz> luces;
     private final Vector3 fondo;
     private final double luzAmbiental;
-    private final List<Luz> luces;
-    private final List<Figura> objetos;
 
-    public Escena(int ancho, int alto, Camara camara, Vector3 fondo,
-                  double luzAmbiental, List<Luz> luces, List<Figura> objetos) {
-        this.ancho = ancho;
-        this.alto = alto;
-        this.camara = camara;
+    public Escena(List<Figura> figuras, List<Luz> luces,
+                  Vector3 fondo, double luzAmbiental) {
+        // copias inmutables: la escena solo se lee durante el render
+        this.figuras = List.copyOf(figuras);
+        this.luces = List.copyOf(luces);
         this.fondo = fondo;
         this.luzAmbiental = luzAmbiental;
-        this.luces = List.copyOf(luces);
-        this.objetos = List.copyOf(objetos);
     }
 
-    public int ancho() { return ancho; }
-    public int alto() { return alto; }
-    public Camara camara() { return camara; }
+    public List<Luz> luces() { return luces; }
     public Vector3 fondo() { return fondo; }
     public double luzAmbiental() { return luzAmbiental; }
-    public List<Luz> luces() { return luces; }
-    public List<Figura> objetos() { return objetos; }
+
+    // ¿Qué es lo primero que choca este rayo?
+    public Optional<Interseccion> masCercana(Rayo rayo, double tMin, double tMax) {
+        Optional<Interseccion> mejor = Optional.empty();
+        double limite = tMax;
+
+        for (Figura figura : figuras) {
+            Optional<Interseccion> choque = figura.intersectar(rayo, tMin, limite);
+            if (choque.isPresent()) {
+                mejor = choque;
+                limite = choque.get().t();   // desde ahora solo cuenta lo mas cercano
+            }
+        }
+        return mejor;
+    }
+
+    // ¿Hay algo en el camino de este rayo?
+    public boolean hayObstaculo(Rayo rayo, double tMin, double tMax) {
+        for (Figura figura : figuras) {
+            if (figura.intersectar(rayo, tMin, tMax).isPresent()) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
