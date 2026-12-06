@@ -115,5 +115,21 @@ public class CamaraTest {
 
         assertTrue(componenteIzquierda90 > componenteIzquierda60);
     }
+    
+    //Prueba que comprueba que dar la posicion central del pixel genere el mismo rayo que el método original.
+    @Test
+    public void rayoEnCentroDelPixelEsIgualAlRayoOriginal() {
+        Camara camara = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            60, 3, 3);
+            
+        Rayo original = camara.rayo(1, 1);
+        Rayo central = camara.rayo(1, 1, 0.5, 0.5);
+        
+        assertEquals(original.direccion().x(), central.direccion().x(), E);
+        assertEquals(original.direccion().y(), central.direccion().y(), E);
+        assertEquals(original.direccion().z(), central.direccion().z(), E);
+    }
 }
   
