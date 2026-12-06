@@ -1,0 +1,41 @@
+package mx.unam.ciencias;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+// Pruebas de la generacion secuencial y paralela de la imagen.
+public class RenderizadorTest {
+
+    private static final double E = 1e-6;
+
+    // Prueba que comprueba que dividir el renderizado entre varios hilos no cambie los pixeles, es decir, la imagen.
+    @Test
+    public void renderizadoParaleloProduceLaMismaImagen() throws InterruptedException {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(16, 12);
+
+        Vector3[] secuencial = Renderizador.renderizar(escena, camara, 16, 12);
+        Vector3[] paralelo = Renderizador.renderizar(escena, camara, 16, 12, 4);
+
+        assertEquals(secuencial.length, paralelo.length);
+        for (int i = 0; i < secuencial.length; i++) {
+            assertEquals(secuencial[i].x(), paralelo[i].x(), E);
+            assertEquals(secuencial[i].y(), paralelo[i].y(), E);
+            assertEquals(secuencial[i].z(), paralelo[i].z(), E);
+        }
+    }
+
+    private Escena crearEscena() {
+        Figura esfera = new Esfera(
+            new Vector3(0, 0, -3), 1, new Vector3(0.9, 0.3, 0.2));
+        return new Escena(
+            List.of(esfera), List.of(), new Vector3(0.6, 0.8, 1.0), 0.1);
+    }
+
+    private Camara crearCamara(int ancho, int alto) {
+        return new Camara(
+            new Vector3(0, 0, 0), new Vector3(0, 0, -1), 60, ancho, alto);
+    }
+}
