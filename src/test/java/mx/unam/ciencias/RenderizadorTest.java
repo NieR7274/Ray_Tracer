@@ -26,6 +26,16 @@ public class RenderizadorTest {
             assertEquals(secuencial[i].z(), paralelo[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que se rechacen 0 trabajadores.
+    @Test
+    public void numeroDeTrabajadoresDebeSerPositivo() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 0));
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
