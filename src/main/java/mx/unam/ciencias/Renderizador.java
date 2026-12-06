@@ -117,9 +117,9 @@ public class Renderizador {
 
     // Calcula todos los pixeles de un renglon y los guarda en sus posiciones.
     private static void calcularRenglon(Escena escena, Camara camara,
-                                        Vector3[] pixeles, int ancho, int j) {
+                                        Vector3[] pixeles, int ancho, int j, int muestras) {
         for (int i = 0; i < ancho; i++) {
-            pixeles[j * ancho + i] = colorDeRayo(escena, camara.rayo(i, j));
+            pixeles[j * ancho + i] = colorDePixel(escena, camara, i, j, muestras);
         }
     }
 
