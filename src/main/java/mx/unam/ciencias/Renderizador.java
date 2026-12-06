@@ -47,7 +47,7 @@ public class Renderizador {
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
         Vector3[] pixeles = new Vector3[ancho * alto];
         for (int j = 0; j < alto; j++) {
-            calcularRenglon(escena, camara, pixeles, ancho, j);
+            calcularRenglon(escena, camara, pixeles, ancho, j, 1);
         }
         return pixeles;
     }
@@ -82,7 +82,7 @@ public class Renderizador {
 
             tareas.add(() -> {
                 for (int j = inicio; j < fin; j++) {
-                    calcularRenglon(escena, camara, pixeles, ancho, j);
+                    calcularRenglon(escena, camara, pixeles, ancho, j, 1);
                 }
                 return null;
             });
