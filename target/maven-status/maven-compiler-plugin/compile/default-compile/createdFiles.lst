@@ -9,7 +9,10 @@ mx\unam\ciencias\Plano.class
 mx\unam\ciencias\Camara.class
 mx\unam\ciencias\EscritorPPM.class
 mx\unam\ciencias\Vector3.class
+<<<<<<< HEAD
 mx\unam\ciencias\Cubo.class
+=======
+>>>>>>> develop
 mx\unam\ciencias\Figura.class
 mx\unam\ciencias\Interseccion.class
 mx\unam\ciencias\Main.class

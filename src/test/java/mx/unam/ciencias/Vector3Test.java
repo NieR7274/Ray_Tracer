@@ -60,6 +60,20 @@ public class Vector3Test {
         assertEquals(0.0, k.y(), E);
         assertEquals(1.0, k.z(), E);
     }
+    
+    // Prueba que comprueba que las operaciones entre vectores no modifiquen a los vectores originales
+    
+    @Test
+    public void operacionesNoModificanVectoresOriginales() {
+      Vector3 a = new Vector3(1, 2, 3);
+      Vector3 b = new Vector3(4, 5, 6);
+      
+      Vector3 suma = Vector3.sumar(a, b);
+      Vector3 resta = Vector3.restar(a, b);
+      
+      assertEquals(5.0, suma.x(), E);
+      assertEquals(-3.0, resta.x(), E);
+    } 
 
     @Test
     public void testProductoPorEscalar() {

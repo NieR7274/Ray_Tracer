@@ -5,8 +5,8 @@ Proyecto final para la materia **Modelado y Programación** — Facultad de Cien
 ## Integrantes del equipo
 * Gaberiel Lugo Rocete
 * Angel Aaron Lopez Cruz
-* [Nombre completo 3]
-* [Nombre completo 4]
+* Oscar Adolfo Jaimez Martinez
+* Jorge Guadalupe Mancilla Laguna
 
 ## Lenguaje y herramientas
 * **Lenguaje:** Java 17
@@ -15,9 +15,23 @@ Proyecto final para la materia **Modelado y Programación** — Facultad de Cien
 
 ## Compilación y ejecución
 
-### Compilar y empaquetar
-Desde la raíz del proyecto, ejecutar:
+### Compilar
 ```bash
 mvn clean package
+```
 
-> falta la verccion final.
+### Ejecutar
+Con un numero especifico de hilos:
+```bash
+java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4
+```
+
+Con todos los hilos disponibles automaticamente:
+```bash
+java -jar target/raytracer.jar escena.json salida.ppm
+```
+
+### Pruebas unitarias
+```bash
+mvn test
+```
