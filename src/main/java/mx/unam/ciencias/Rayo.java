@@ -1,9 +1,8 @@
 package mx.unam.ciencias;
 
-
 public class Rayo {
-    private Vector3 origen; 
-    private Vector3 direccion; 
+    private final Vector3 origen; 
+    private final Vector3 direccion; 
 
     // Constructor por defecto 
     public Rayo() {

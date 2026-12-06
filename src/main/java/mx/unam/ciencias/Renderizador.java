@@ -1,11 +1,17 @@
 package mx.unam.ciencias;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class Renderizador {
 
-
-    private static final double EPS = 0.001; // lo podriamos cambiar por : E = 1e-6, para ser mas homogeneo los scripts.
+    private static final double EPS = 1e-6;
 
     // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo
     public static Vector3 colorDeRayo(Escena escena, Rayo rayo) {
@@ -34,18 +40,90 @@ public class Renderizador {
         return limitar(Vector3.multiplicar(luzTotal, h.color()));
     }
 
-    // Calcula todos los pixeles, renglon por renglon 
+    /**
+     * Renderiza la imagen secuencialmente. Se conserva este metodo para
+     * permitir comparar el resultado secuencial con el paralelo.
+     */
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
         Vector3[] pixeles = new Vector3[ancho * alto];
         for (int j = 0; j < alto; j++) {
-            for (int i = 0; i < ancho; i++) {
-                pixeles[j * ancho + i] = colorDeRayo(escena, camara.rayo(i, j));
-            }
+            calcularRenglon(escena, camara, pixeles, ancho, j);
         }
         return pixeles;
     }
 
-    // Limita cada componente al intervalo [0, 1]
+    /**
+     * Renderiza la imagen usando el numero indicado de trabajadores.
+     * Cada trabajador calcula un grupo distinto de renglones.
+     *
+     * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
+     */
+    public static Vector3[] renderizar(Escena escena, Camara camara,
+                                       int ancho, int alto, int trabajadores)
+            throws InterruptedException {
+        if (trabajadores <= 0) {
+            throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
+        }
+        if (ancho <= 0 || alto <= 0) {
+            throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
+        }
+
+        Vector3[] pixeles = new Vector3[ancho * alto];
+
+        // No tiene sentido crear mas trabajadores que renglones.
+        int cantidad = Math.min(trabajadores, alto);
+        ExecutorService ejecutor = Executors.newFixedThreadPool(cantidad);
+        List<Callable<Void>> tareas = new ArrayList<>();
+
+        // Dividimos los renglones en grupos.
+        for (int trabajador = 0; trabajador < cantidad; trabajador++) {
+            final int inicio = trabajador * alto / cantidad;
+            final int fin = (trabajador + 1) * alto / cantidad;
+
+            tareas.add(() -> {
+                for (int j = inicio; j < fin; j++) {
+                    calcularRenglon(escena, camara, pixeles, ancho, j);
+                }
+                return null;
+            });
+        }
+
+        try {
+            // invokeAll espera a que terminen todas las tareas.
+            List<Future<Void>> resultados = ejecutor.invokeAll(tareas);
+
+            // Future.get permite detectar excepciones que hayan ocurrido en un trabajador.
+            for (Future<Void> resultado : resultados) {
+                try {
+                    resultado.get();
+                } catch (ExecutionException e) {
+                    Throwable causa = e.getCause();
+                    if (causa instanceof RuntimeException) {
+                        throw (RuntimeException) causa;
+                    }
+                    if (causa instanceof Error) {
+                        throw (Error) causa;
+                    }
+                    throw new IllegalStateException("Error al renderizar la imagen.", causa);
+                }
+            }
+        } finally {
+            // Si hubo una interrupcion o un error, no dejamos el grupo de hilos activo.
+            ejecutor.shutdownNow();
+        }
+
+        return pixeles;
+    }
+
+    // Calcula todos los pixeles de un renglon y los guarda en sus posiciones.
+    private static void calcularRenglon(Escena escena, Camara camara,
+                                        Vector3[] pixeles, int ancho, int j) {
+        for (int i = 0; i < ancho; i++) {
+            pixeles[j * ancho + i] = colorDeRayo(escena, camara.rayo(i, j));
+        }
+    }
+
+    // Limita cada componente al intervalo [0, 1].
     private static Vector3 limitar(Vector3 c) {
         return new Vector3(
                 Math.min(1.0, Math.max(0.0, c.x())),
