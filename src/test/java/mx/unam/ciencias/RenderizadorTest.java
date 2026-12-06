@@ -36,6 +36,23 @@ public class RenderizadorTest {
         assertThrows(IllegalArgumentException.class,
             () -> Renderizador.renderizar(escena, camara, 4, 4, 0));
     }
+    
+    // Prueba que comprueba que pedir mas trabajadores que renglones tambien genere la imagen.
+    @Test
+    public void masTrabajadoresQueRenglonesSeRenderiza() throws InterruptedException {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 2);
+
+        Vector3[] secuencial = Renderizador.renderizar(escena, camara, 4, 2);
+        Vector3[] paralelo = Renderizador.renderizar(escena, camara, 4, 2, 8);
+
+        assertEquals(secuencial.length, paralelo.length);
+        for (int i = 0; i < secuencial.length; i++) {
+            assertEquals(secuencial[i].x(), paralelo[i].x(), E);
+            assertEquals(secuencial[i].y(), paralelo[i].y(), E);
+            assertEquals(secuencial[i].z(), paralelo[i].z(), E);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
