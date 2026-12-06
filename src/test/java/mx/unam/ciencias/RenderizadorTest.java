@@ -120,6 +120,65 @@ public class RenderizadorTest {
             assertEquals(secuencial[i].z(), paralelo[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que el color de cada pixel sea el promedio de sus muestras.
+    @Test
+    public void multimuestreoCalculaPromedioDeColores() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        int muestras = 5;
+        
+        Vector3[] resultado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, muestras);
+        
+        boolean encontroColoresDistintos = false;
+        
+        for (int j = 0; j < 4; j++) {
+            for (int i = 0; i < 4; i++) {
+                Vector3 esperado = calcularPromedioEsperado(escena, camara, i, j, muestras);
+                
+                Vector3 obtenido = resultado[j * 4 + i];
+                
+                assertEquals(esperado.x(), obtenido.x(), E);
+                assertEquals(esperado.y(), obtenido.y(), E);
+                assertEquals(esperado.z(), obtenido.z(), E);
+            }
+        }
+    }
+    
+    // Metodo auxiliar que calcula el promedio de los colores obtenidos por los rayos de un pixel.
+    private Vector3 calcularPromedioEsperado(Escena escena, Camara camara, int i, int j, int muestras) {
+    
+        Vector3 suma = new Vector3(0, 0, 0);
+    
+        int filas = Math.max(1, (int) Math.sqrt(muestras));
+        int muestrasPorFila = muestras / filas;
+        int sobrantes = muestras % filas;
+        int contador = 0;
+    
+        for (int fila = 0; fila < filas; fila++) {
+            int cantidadEnFila = muestrasPorFila;
+        
+            if (fila < sobrantes) {
+                cantidadEnFila++;
+            }
+        
+            double desplazamientoY = (fila + 0.5) / filas;
+        
+            for (int columna = 0; columna < cantidadEnFila; columna++){
+                double desplazamientoX = (columna + 0.5) / cantidadEnFila;
+            
+                Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
+            
+                Vector3 color = Renderizador.colorDeRayo(escena, rayo);
+            
+                suma = Vector3.sumar(suma, color);
+                contador++;
+            }
+        }
+      
+        return Vector3.dividir(suma, contador);
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
