@@ -146,5 +146,24 @@ public class CamaraTest {
         assertNotEquals(primero.direccion().x(), segundo.direccion().x(), E);
         assertNotEquals(primero.direccion().y(), segundo.direccion().y(), E);
     }
+    
+    // Prueba que comprueba que no se permitan desplazamientos fuera del intervalo [0, 1).
+    @Test
+    public void desplazamientosInvalidosSonRechazados() {
+      Camara camara = new Camara(
+          new Vector3(0, 0, 0),
+          new Vector3(0, 0, -1),
+          60, 3, 3);
+          
+      assertThrows(IllegalArgumentException.class,
+          () -> camara.rayo(1, 1, -0.1, 0.5));
+          
+      assertThrows(IllegalArgumentException.class,
+          () -> camara.rayo(1, 1, 1.0, 0.5));
+          
+      assertThrows(IllegalArgumentException.class,
+          () -> camara.rayo(1, 1, 0.5, Double.NaN));
+    }
+    
 }
   
