@@ -70,6 +70,20 @@ public class RenderizadorTest {
             assertEquals(original[i].z(), unaMuestra[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que el renderizador permita utilizar cantidades diferentes de muestras por pixel.
+    @Test
+    public void distintasCantidadesDeMuestrasRenderizan() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] cuatro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 4);
+        
+        Vector3[] cinco = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 5);
+        
+        assertEquals(16, cuatro.length);
+        assertEquals(16, cinco.length);
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
