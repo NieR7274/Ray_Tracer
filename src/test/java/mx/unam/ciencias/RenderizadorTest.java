@@ -84,6 +84,22 @@ public class RenderizadorTest {
         assertEquals(16, cuatro.length);
         assertEquals(16, cinco.length);
     }
+    
+    // Prueba que comprueba que la cantidad de muestras deba ser positiva.
+    @Test
+    public void cantidadDeMuestrasDebeSerPositiva() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, -1));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 0));
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
