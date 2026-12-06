@@ -144,6 +144,19 @@ public class LectorEscena {
                     figuras.add(new Triangulo(verticeA, verticeB, verticeC, color));
                     break;
                 }
+                case "cilindro": {
+                    Vector3 centroBase = vector(datosObjeto, "centroBase");
+                    double radio = numero(datosObjeto, "radio");
+                    double altura = numero(datosObjeto, "altura");
+                    if (radio <= 0) {
+                        throw new IllegalArgumentException("El radio de un cilindro debe ser positivo.");
+                    }
+                    if (altura <= 0) {
+                        throw new IllegalArgumentException("La altura de un cilindro debe ser positiva.");
+                    }
+                    figuras.add(new Cilindro(centroBase, radio, altura, color));
+                    break;
+                }
                 default:
                     throw new IllegalArgumentException("Tipo de objeto desconocido: " + tipo);
             }
