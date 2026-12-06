@@ -165,5 +165,19 @@ public class CamaraTest {
           () -> camara.rayo(1, 1, 0.5, Double.NaN));
     }
     
+    // Prueba que comprueba que no se puedan generar rayos para pixeles que se encuentran fuera de la imagen.
+    @Test
+    public void pixelFueraDeLaImagenEsRechazado() {
+        Camara camara = new Camara(
+          new Vector3(0, 0, 0),
+          new Vector3(0, 0, -1),
+          60, 3, 3);
+          
+        assertThrows(IllegalArgumentException.class,
+            () -> camara.rayo(-1, 1, 0.5, 0.5));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> camara.rayo(1, 3, 0.5, 0.5));
+    }
 }
   
