@@ -1,3 +1,20 @@
+# Compilados de Maven y Java
 target/
+*.class
+*.jar
+
+# Editores / IDEs (por si alguien no usa VS Code)
 .vscode/
-*.ppm
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Basura de Windows y macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Imágenes de prueba generadas (se quitara al final para pasar las imagenes generadas)
+*.ppm 
