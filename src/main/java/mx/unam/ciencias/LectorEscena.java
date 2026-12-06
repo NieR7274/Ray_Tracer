@@ -137,6 +137,13 @@ public class LectorEscena {
                     figuras.add(new Cubo(centro, longitudLado, color));
                     break;
                 }
+                case "triangulo": {
+                    Vector3 verticeA = vector(datosObjeto, "vertice_a");
+                    Vector3 verticeB = vector(datosObjeto, "vertice_b");
+                    Vector3 verticeC = vector(datosObjeto, "vertice_c");
+                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color));
+                    break;
+                }
                 default:
                     throw new IllegalArgumentException("Tipo de objeto desconocido: " + tipo);
             }
