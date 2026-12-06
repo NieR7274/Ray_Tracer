@@ -43,18 +43,34 @@ public class Renderizador {
     /**
      * Renderiza la imagen secuencialmente. Se conserva este metodo para
      * permitir comparar el resultado secuencial con el paralelo.
+     *
+     * Renderiza la imagen secuencialmente utilizando una muestra por pixel
      */
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
+        return renderizarSecuencial(escena, camara, ancho, alto, 1);
+    }
+    
+    /*
+     * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
+     * indicada para cada pixel
+     */
+    public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras) {
+    
+        validarParametros(ancho, alto, muestras);
+        
         Vector3[] pixeles = new Vector3[ancho * alto];
+        
         for (int j = 0; j < alto; j++) {
-            calcularRenglon(escena, camara, pixeles, ancho, j, 1);
+            calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
         }
+        
         return pixeles;
     }
-
+     
     /**
      * Renderiza la imagen usando el numero indicado de trabajadores.
      * Cada trabajador calcula un grupo distinto de renglones.
+     * Se utiliza una muestra por pixel.
      *
      * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
      */
@@ -67,6 +83,25 @@ public class Renderizador {
         if (ancho <= 0 || alto <= 0) {
             throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
         }
+        
+        return renderizar(escena, camara, ancho, alto, trabajadores, 1);
+    }
+    
+    /**
+     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel.
+     * Cada trabajador calcula un grupo distinto de renglones.
+     *
+     * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
+     */
+    public static Vector3[] renderizar(Escena escena, Camara camara,
+                                       int ancho, int alto, int trabajadores, int muestras)
+            throws InterruptedException {
+            
+        if (trabajadores <= 0) {
+            throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
+        }
+        
+        validarParametros(ancho, alto, muestras);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
 
@@ -82,7 +117,7 @@ public class Renderizador {
 
             tareas.add(() -> {
                 for (int j = inicio; j < fin; j++) {
-                    calcularRenglon(escena, camara, pixeles, ancho, j, 1);
+                    calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
                 }
                 return null;
             });
@@ -164,5 +199,16 @@ public class Renderizador {
         }
         
         return Vector3.dividir(suma, contador);
+    }
+    
+    // Comprueba que las dimensiones de la imagen y la cantidad de muestras sean positivas.
+    private static void validarParametros(int ancho, int alto, int muestras) {
+        if (ancho <= 0 || alto <= 0) {
+            throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
+        }
+        
+        if (muestras <= 0) {
+            throw new IllegalArgumentException("La cantidad de muestras debe ser positiva.");
+        }
     }
 }
