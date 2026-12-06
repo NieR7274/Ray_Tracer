@@ -131,8 +131,6 @@ public class RenderizadorTest {
         
         Vector3[] resultado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, muestras);
         
-        boolean encontroColoresDistintos = false;
-        
         for (int j = 0; j < 4; j++) {
             for (int i = 0; i < 4; i++) {
                 Vector3 esperado = calcularPromedioEsperado(escena, camara, i, j, muestras);
