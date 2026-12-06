@@ -53,6 +53,23 @@ public class RenderizadorTest {
             assertEquals(secuencial[i].z(), paralelo[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que utilizar una muestra por pixel obtenga el mismo resultado que el renderizado original.
+    @Test
+    public void unaMuestraConservaElResultadoOriginal() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] original = Renderizador.renderizar(escena, camara, 4, 4);
+        
+        Vector3[] unaMuestra = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1);
+        
+        for (int i = 0; i < original.length; i++) {
+            assertEquals(original[i].x(), unaMuestra[i].x(), E);
+            assertEquals(original[i].y(), unaMuestra[i].y(), E);
+            assertEquals(original[i].z(), unaMuestra[i].z(), E);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
