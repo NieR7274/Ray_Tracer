@@ -116,7 +116,7 @@ public class CamaraTest {
         assertTrue(componenteIzquierda90 > componenteIzquierda60);
     }
     
-    //Prueba que comprueba que dar la posicion central del pixel genere el mismo rayo que el método original.
+    // Prueba que comprueba que dar la posicion central del pixel genere el mismo rayo que el método original.
     @Test
     public void rayoEnCentroDelPixelEsIgualAlRayoOriginal() {
         Camara camara = new Camara(
@@ -130,6 +130,21 @@ public class CamaraTest {
         assertEquals(original.direccion().x(), central.direccion().x(), E);
         assertEquals(original.direccion().y(), central.direccion().y(), E);
         assertEquals(original.direccion().z(), central.direccion().z(), E);
+    }
+    
+    // Prueba que comprueba que cambiar la posición de la muestra dentro del pixel produzca una dirección diferente.
+    @Test
+    public void muestrasEnDistintasPosicionesGeneranRayosDistintos() {
+        Camara camara = new Camara(
+            new Vector3(0, 0, 0),
+            new Vector3(0, 0, -1),
+            60, 3, 3);
+            
+        Rayo primero = camara.rayo(1, 1, 0.25, 0.25);
+        Rayo segundo = camara.rayo(1, 1, 0.75, 0.75);
+        
+        assertNotEquals(primero.direccion().x(), segundo.direccion().x(), E);
+        assertNotEquals(primero.direccion().y(), segundo.direccion().y(), E);
     }
 }
   
