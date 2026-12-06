@@ -53,6 +53,130 @@ public class RenderizadorTest {
             assertEquals(secuencial[i].z(), paralelo[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que utilizar una muestra por pixel obtenga el mismo resultado que el renderizado original.
+    @Test
+    public void unaMuestraConservaElResultadoOriginal() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] original = Renderizador.renderizar(escena, camara, 4, 4);
+        
+        Vector3[] unaMuestra = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1);
+        
+        for (int i = 0; i < original.length; i++) {
+            assertEquals(original[i].x(), unaMuestra[i].x(), E);
+            assertEquals(original[i].y(), unaMuestra[i].y(), E);
+            assertEquals(original[i].z(), unaMuestra[i].z(), E);
+        }
+    }
+    
+    // Prueba que comprueba que el renderizador permita utilizar cantidades diferentes de muestras por pixel.
+    @Test
+    public void distintasCantidadesDeMuestrasRenderizan() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] cuatro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 4);
+        
+        Vector3[] cinco = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 5);
+        
+        assertEquals(16, cuatro.length);
+        assertEquals(16, cinco.length);
+    }
+    
+    // Prueba que comprueba que la cantidad de muestras deba ser positiva.
+    @Test
+    public void cantidadDeMuestrasDebeSerPositiva() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, -1));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 0));
+    }
+    
+    // Prueba que comprueba que el renderizado paralelo y secuencial produzcan la misma imagen usando varias muestras
+    @Test
+    public void renderizadoParaleloConMultimuestreoProduceLaMismaImagen()
+            throws InterruptedException {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(16, 12);
+        
+        Vector3[] secuencial = Renderizador.renderizarSecuencial(escena, camara, 16, 12, 5);
+        
+        Vector3[] paralelo = Renderizador.renderizar(escena, camara, 16, 12, 4, 5);
+        
+        assertEquals(secuencial.length, paralelo.length);
+        
+        for (int i = 0; i < secuencial.length; i++) {
+            assertEquals(secuencial[i].x(), paralelo[i].x(), E);
+            assertEquals(secuencial[i].y(), paralelo[i].y(), E);
+            assertEquals(secuencial[i].z(), paralelo[i].z(), E);
+        }
+    }
+    
+    // Prueba que comprueba que el color de cada pixel sea el promedio de sus muestras.
+    @Test
+    public void multimuestreoCalculaPromedioDeColores() {
+        Escena escena = crearEscena();
+        Camara camara = crearCamara(4, 4);
+        
+        int muestras = 5;
+        
+        Vector3[] resultado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, muestras);
+        
+        for (int j = 0; j < 4; j++) {
+            for (int i = 0; i < 4; i++) {
+                Vector3 esperado = calcularPromedioEsperado(escena, camara, i, j, muestras);
+                
+                Vector3 obtenido = resultado[j * 4 + i];
+                
+                assertEquals(esperado.x(), obtenido.x(), E);
+                assertEquals(esperado.y(), obtenido.y(), E);
+                assertEquals(esperado.z(), obtenido.z(), E);
+            }
+        }
+    }
+    
+    // Metodo auxiliar que calcula el promedio de los colores obtenidos por los rayos de un pixel.
+    private Vector3 calcularPromedioEsperado(Escena escena, Camara camara, int i, int j, int muestras) {
+    
+        Vector3 suma = new Vector3(0, 0, 0);
+    
+        int filas = Math.max(1, (int) Math.sqrt(muestras));
+        int muestrasPorFila = muestras / filas;
+        int sobrantes = muestras % filas;
+        int contador = 0;
+    
+        for (int fila = 0; fila < filas; fila++) {
+            int cantidadEnFila = muestrasPorFila;
+        
+            if (fila < sobrantes) {
+                cantidadEnFila++;
+            }
+        
+            double desplazamientoY = (fila + 0.5) / filas;
+        
+            for (int columna = 0; columna < cantidadEnFila; columna++){
+                double desplazamientoX = (columna + 0.5) / cantidadEnFila;
+            
+                Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
+            
+                Vector3 color = Renderizador.colorDeRayo(escena, rayo);
+            
+                suma = Vector3.sumar(suma, color);
+                contador++;
+            }
+        }
+      
+        return Vector3.dividir(suma, contador);
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(

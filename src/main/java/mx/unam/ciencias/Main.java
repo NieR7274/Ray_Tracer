@@ -6,28 +6,42 @@ import java.nio.file.Path;
 public class Main {
 
     public static void main(String[] args) {
-        if (args.length != 2 && args.length != 4) {
+        if (args.length < 2 || args.length % 2 != 0) {
             mostrarFormato();
             return;
         }
 
         int trabajadores = Runtime.getRuntime().availableProcessors();
-
-        if (args.length == 4) {
-            if (!args[2].equals("--trabajadores")) {
-                mostrarFormato();
-                return;
-            }
+        int muestras = 1;
+        
+        for (int i = 2; i < args.length; i += 2) {
             try {
-                trabajadores = Integer.parseInt(args[3]);
-            } catch (NumberFormatException e) {
-                System.err.println("Error: el numero de trabajadores debe ser un entero.");
+                switch (args[i]) {
+                    case "--trabajadores":
+                        trabajadores = Integer.parseInt(args[i + 1]);
+                        break;
+                    case "--muestras":
+                        muestras = Integer.parseInt(args[i + 1]);
+                        break;
+                    default:
+                        mostrarFormato();
+                        return;
+                }
+            }
+            catch (NumberFormatException e) {
+                System.err.println("Error: Los trabajadores y las muestras deben ser enteros.");
                 return;
             }
-            if (trabajadores <= 0) {
-                System.err.println("Error: el numero de trabajadores debe ser positivo.");
-                return;
-            }
+        }
+                    
+        if (trabajadores <= 0) {
+            System.err.println("Error: el numero de trabajadores debe ser positivo.");
+            return;
+        }
+        
+        if (muestras <= 0) {
+            System.err.println("Error: la cantidad de muestras debe ser positiva.");
+            return;
         }
 
         try {
@@ -36,7 +50,7 @@ public class Main {
 
             // Renderizamos la imagen repartiendo sus renglones entre los trabajadores.
             Vector3[] pixeles = Renderizador.renderizar(
-                lector.escena(), lector.camara(), lector.ancho(), lector.alto(), trabajadores
+                lector.escena(), lector.camara(), lector.ancho(), lector.alto(), trabajadores, muestras
             );
 
             // Guardamos el resultado en formato PPM cuando todos los trabajadores terminaron.
@@ -56,5 +70,7 @@ public class Main {
         System.err.println("Formatos:");
         System.err.println("  java -jar target/raytracer.jar escena.json salida.ppm");
         System.err.println("  java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4");
+        System.err.println("  java -jar target/raytracer.jar escena.json salida.ppm --muestras 9");
+        System.err.println("  java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4 --muestras 9");
     }
 }
