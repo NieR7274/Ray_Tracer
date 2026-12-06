@@ -15,9 +15,23 @@ Proyecto final para la materia **Modelado y Programación** — Facultad de Cien
 
 ## Compilación y ejecución
 
-### Compilar y empaquetar
-Desde la raíz del proyecto, ejecutar:
+### Compilar
 ```bash
 mvn clean package
+```
 
-> falta la verccion final.
+### Ejecutar
+Con un numero especifico de hilos:
+```bash
+java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4
+```
+
+Con todos los hilos disponibles automaticamente:
+```bash
+java -jar target/raytracer.jar escena.json salida.ppm
+```
+
+### Pruebas unitarias
+```bash
+mvn test
+```
