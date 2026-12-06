@@ -130,4 +130,39 @@ public class Renderizador {
                 Math.min(1.0, Math.max(0.0, c.y())),
                 Math.min(1.0, Math.max(0.0, c.z())));
     }
+    
+    // Calcular el color de un pixel usando varias muestras.
+    private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras) {
+        Vector3 suma = new Vector3(0, 0, 0);
+        
+        int filas = Math.max(1, (int) Math.sqrt(muestras));
+        int muestrasPorFila = muestras / filas;
+        int sobrantes = muestras % filas;
+        
+        int contador = 0;
+        
+        for (int fila = 0; fila < filas; fila++) {
+            int cantidadEnFila = muestrasPorFila;
+            
+            if (fila < sobrantes) {
+                cantidadEnFila++;
+            }
+            
+            double desplazamientoY = (fila + 0.5) / filas;
+            
+            for (int columna = 0; columna < cantidadEnFila; columna++) {
+                double desplazamientoX = (columna + 0.5) / cantidadEnFila;
+                
+                Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
+                
+                Vector3 color = colorDeRayo(escena, rayo);
+                
+                suma = Vector3.sumar(suma, color);
+                
+                contador++;  
+            }   
+        }
+        
+        return Vector3.dividir(suma, contador);
+    }
 }
