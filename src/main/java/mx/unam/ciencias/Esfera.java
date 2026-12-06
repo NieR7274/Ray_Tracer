@@ -12,7 +12,7 @@ public class Esfera implements Figura {
     public Esfera(Vector3 centro, double radio, Vector3 color) {
         this.centro = centro;
         this.radio = radio;
-        this.color = color;
+        this.color = color;  
     }
 
     @Override

@@ -128,6 +128,15 @@ public class LectorEscena {
                     figuras.add(new Plano(punto, normal, color));
                     break;
                 }
+                case "cubo": {
+                    Vector3 centro = vector(datosObjeto, "centro");
+                    double longitudLado = numero(datosObjeto, "longitud_lado");
+                    if (longitudLado <= 0) {
+                        throw new IllegalArgumentException("La longitud del lado de un cubo debe ser positiva.");
+                    }
+                    figuras.add(new Cubo(centro, longitudLado, color));
+                    break;
+                }
                 default:
                     throw new IllegalArgumentException("Tipo de objeto desconocido: " + tipo);
             }
