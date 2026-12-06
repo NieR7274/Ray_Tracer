@@ -5,8 +5,8 @@ Proyecto final para la materia **Modelado y Programación** — Facultad de Cien
 ## Integrantes del equipo
 * Gaberiel Lugo Rocete
 * Angel Aaron Lopez Cruz
-* [Nombre completo 3]
-* [Nombre completo 4]
+* Oscar Adolfo Jaimez Martinez
+* Jorge Guadalupe Mancilla Laguna
 
 ## Lenguaje y herramientas
 * **Lenguaje:** Java 17
