@@ -121,6 +121,12 @@ public class LectorEscena {
             Vector3 color = vector(datosObjeto, "color");
             validarColor(color, "color del objeto");
 
+            // Campo opcional: que tanto refleja el objeto (0 = mate, 1 = espejo)
+            double reflexion = numeroOpcional(datosObjeto, "reflexion", 0.0);
+            if (reflexion < 0 || reflexion > 1) {
+                throw new IllegalArgumentException("La reflexion de un objeto debe estar entre 0 y 1.");
+            }
+
             switch (tipo) {
                 case "esfera": {
                     Vector3 centro = vector(datosObjeto, "centro");
@@ -128,7 +134,7 @@ public class LectorEscena {
                     if (radio <= 0) {
                         throw new IllegalArgumentException("El radio de una esfera debe ser positivo.");
                     }
-                    figuras.add(new Esfera(centro, radio, color));
+                    figuras.add(new Esfera(centro, radio, color, reflexion));
                     break;
                 }
                 case "plano": {
@@ -137,7 +143,7 @@ public class LectorEscena {
                     if (normal.magnitud() == 0) {
                         throw new IllegalArgumentException("La normal de un plano no puede ser nula.");
                     }
-                    figuras.add(new Plano(punto, normal, color));
+                    figuras.add(new Plano(punto, normal, color, reflexion));
                     break;
                 }
                 default:
@@ -208,6 +214,15 @@ public class LectorEscena {
             throw new IllegalArgumentException("La propiedad '" + clave + "' debe ser finita.");
         }
         return valor;
+    }
+
+    // Igual que numero(), pero si la propiedad no aparece regresa el valor por omision
+    private static double numeroOpcional(JsonObject json, String clave, double porOmision) {
+        JsonElement elemento = json.get(clave);
+        if (elemento == null || elemento.isJsonNull()) {
+            return porOmision;
+        }
+        return numero(json, clave);
     }
 
     private static int entero(JsonObject json, String clave) {

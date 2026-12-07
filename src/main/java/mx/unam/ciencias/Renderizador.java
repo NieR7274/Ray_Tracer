@@ -14,8 +14,16 @@ public class Renderizador {
     private static final int MUESTRAS_LUZ = 16;   
     private static final double EPS = 1e-6;
 
-    // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo
+    // Maximo de rebotes de un rayo reflejado (evita recursion infinita entre espejos)
+    private static final int PROFUNDIDAD_MAXIMA = 5;
+
+    // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo,
+    // mezclado con el color reflejado si la superficie refleja
     public static Vector3 colorDeRayo(Escena escena, Rayo rayo) {
+        return colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA);
+    }
+
+    private static Vector3 colorDeRayo(Escena escena, Rayo rayo, int rebotesRestantes) {
         Optional<Interseccion> choque = escena.masCercana(rayo, EPS, Double.POSITIVE_INFINITY);
         if (choque.isEmpty()) {
             return escena.fondo();
@@ -28,7 +36,27 @@ public class Renderizador {
             luzTotal += contribucionDeLuz(escena, h, luz);
         }
 
-        return limitar(Vector3.multiplicar(luzTotal, h.color()));
+        Vector3 colorLocal = limitar(Vector3.multiplicar(luzTotal, h.color()));
+
+        // Superficie mate o sin rebotes disponibles: solo el color local
+        double k = h.reflexion();
+        if (k <= 0.0 || rebotesRestantes <= 0) {
+            return colorLocal;
+        }
+
+        // Direccion reflejada: R = D - 2 (D.N) N
+        Vector3 d = rayo.direccion();
+        Vector3 n = h.normal();
+        Vector3 reflejada = Vector3.restar(d,
+                Vector3.multiplicar(2.0 * Vector3.productoPunto(d, n), n));
+
+        Vector3 colorReflejado = colorDeRayo(escena, new Rayo(h.punto(), reflejada),
+                rebotesRestantes - 1);
+
+        // Mezcla: (1 - k) * color local + k * color reflejado
+        return limitar(Vector3.sumar(
+                Vector3.multiplicar(1.0 - k, colorLocal),
+                Vector3.multiplicar(k, colorReflejado)));
     }
     
     // Calcula la contribucion de una luz en un punto de interseccion.
@@ -74,24 +102,24 @@ public class Renderizador {
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
         return renderizarSecuencial(escena, camara, ancho, alto, 1);
     }
-    
+
     /*
      * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
      * indicada para cada pixel
      */
     public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras) {
-    
+
         validarParametros(ancho, alto, muestras);
-        
+
         Vector3[] pixeles = new Vector3[ancho * alto];
-        
+
         for (int j = 0; j < alto; j++) {
             calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
         }
-        
+
         return pixeles;
     }
-     
+
     /**
      * Renderiza la imagen usando el numero indicado de trabajadores.
      * Cada trabajador calcula un grupo distinto de renglones.
@@ -108,10 +136,10 @@ public class Renderizador {
         if (ancho <= 0 || alto <= 0) {
             throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
         }
-        
+
         return renderizar(escena, camara, ancho, alto, trabajadores, 1);
     }
-    
+
     /**
      * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel.
      * Cada trabajador calcula un grupo distinto de renglones.
@@ -121,11 +149,11 @@ public class Renderizador {
     public static Vector3[] renderizar(Escena escena, Camara camara,
                                        int ancho, int alto, int trabajadores, int muestras)
             throws InterruptedException {
-            
+
         if (trabajadores <= 0) {
             throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
         }
-        
+
         validarParametros(ancho, alto, muestras);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
@@ -190,48 +218,48 @@ public class Renderizador {
                 Math.min(1.0, Math.max(0.0, c.y())),
                 Math.min(1.0, Math.max(0.0, c.z())));
     }
-    
+
     // Calcular el color de un pixel usando varias muestras.
     private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras) {
         Vector3 suma = new Vector3(0, 0, 0);
-        
+
         int filas = Math.max(1, (int) Math.sqrt(muestras));
         int muestrasPorFila = muestras / filas;
         int sobrantes = muestras % filas;
-        
+
         int contador = 0;
-        
+
         for (int fila = 0; fila < filas; fila++) {
             int cantidadEnFila = muestrasPorFila;
-            
+
             if (fila < sobrantes) {
                 cantidadEnFila++;
             }
-            
+
             double desplazamientoY = (fila + 0.5) / filas;
-            
+
             for (int columna = 0; columna < cantidadEnFila; columna++) {
                 double desplazamientoX = (columna + 0.5) / cantidadEnFila;
-                
+
                 Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
-                
+
                 Vector3 color = colorDeRayo(escena, rayo);
-                
+
                 suma = Vector3.sumar(suma, color);
-                
-                contador++;  
-            }   
+
+                contador++;
+            }
         }
-        
+
         return Vector3.dividir(suma, contador);
     }
-    
+
     // Comprueba que las dimensiones de la imagen y la cantidad de muestras sean positivas.
     private static void validarParametros(int ancho, int alto, int muestras) {
         if (ancho <= 0 || alto <= 0) {
             throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
         }
-        
+
         if (muestras <= 0) {
             throw new IllegalArgumentException("La cantidad de muestras debe ser positiva.");
         }
