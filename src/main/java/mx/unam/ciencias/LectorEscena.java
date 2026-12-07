@@ -146,6 +146,35 @@ public class LectorEscena {
                     figuras.add(new Plano(punto, normal, color, reflexion));
                     break;
                 }
+                case "cubo": {
+                    Vector3 centro = vector(datosObjeto, "centro");
+                    double longitudLado = numero(datosObjeto, "longitud_lado");
+                    if (longitudLado <= 0) {
+                        throw new IllegalArgumentException("La longitud del lado de un cubo debe ser positiva.");
+                    }
+                    figuras.add(new Cubo(centro, longitudLado, color));
+                    break;
+                }
+                case "triangulo": {
+                    Vector3 verticeA = vector(datosObjeto, "vertice_a");
+                    Vector3 verticeB = vector(datosObjeto, "vertice_b");
+                    Vector3 verticeC = vector(datosObjeto, "vertice_c");
+                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color));
+                    break;
+                }
+                case "cilindro": {
+                    Vector3 centroBase = vector(datosObjeto, "centroBase");
+                    double radio = numero(datosObjeto, "radio");
+                    double altura = numero(datosObjeto, "altura");
+                    if (radio <= 0) {
+                        throw new IllegalArgumentException("El radio de un cilindro debe ser positivo.");
+                    }
+                    if (altura <= 0) {
+                        throw new IllegalArgumentException("La altura de un cilindro debe ser positiva.");
+                    }
+                    figuras.add(new Cilindro(centroBase, radio, altura, color));
+                    break;
+                }
                 default:
                     throw new IllegalArgumentException("Tipo de objeto desconocido: " + tipo);
             }
