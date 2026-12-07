@@ -191,6 +191,22 @@ public class RenderizadorTest {
         
         assertTrue(contribucion > 0.0);
     }
+    
+    // Prueba que comprueba que una esfera bloquee todos los rayos hacia la luz.
+    @Test
+    public void obstaculoBloqueaCompletamenteLaLuz() {
+        Interseccion impacto = new Interseccion(new Vector3(0, 0, 0), new Vector3(0, 0, 1), 1.0, new Vector3(1, 1, 1)); 
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Figura esfera = new Esfera(new Vector3(0, 0, 2.5), 1.0, new Vector3(1, 0, 0));
+        
+        Escena escena = new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        double contribucion = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertEquals(0.0, contribucion, E);
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
