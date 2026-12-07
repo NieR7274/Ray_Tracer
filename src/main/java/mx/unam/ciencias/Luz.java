@@ -1,6 +1,11 @@
 package mx.unam.ciencias;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Luz{
+
+    private static final double ANGULO_AUREO = 2.399963229728653;
     private final Vector3 posicion;
     private final double intensidad;
     private final double radio;
@@ -31,5 +36,29 @@ public class Luz{
     
     public double radio() {
         return radio;
+    }
+    
+    /**
+     * Genera puntos distribudos de forma deterministica sobre el disco de luz
+     * Recibe un número de puntos que se generaran y regresa una lista de puntos de muestreo.
+    */
+    
+    public List<Vector3> puntosDeMuestreo(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad de puntos debe ser positiva.");
+        }
+        
+        List<Vector3> puntos = new ArrayList<>();
+        
+        for (int i = 0; i < cantidad; i++){
+            double distancia = radio * Math.sqrt((i + 0.5) / cantidad);
+            double angulo = i * ANGULO_AUREO;
+            double x = posicion.x() + distancia * Math.cos(angulo);
+            double y = posicion.y() + distancia * Math.sin(angulo);
+            double z = posicion.z();
+            
+            puntos.add(new Vector3(x,y,z));
+        }
+        return puntos;
     }
 }
