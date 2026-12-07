@@ -29,12 +29,28 @@ mvn clean package
 ### Ejecutar
 Con un numero especifico de hilos (guardando la salida en `escenas/ppn/`):
 ```bash
-java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm --trabajadores 4
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppm/escena1.ppm --trabajadores 4
 ```
 
 Con todos los hilos disponibles automaticamente:
 ```bash
-java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppm/escena1.ppm
+```
+
+### Abrir ppm
+* Linux:
+```bash
+xdg-open escenas/ppm/escena1.ppm
+```
+* Windows
+  
+En Powershell:
+```bash
+start escenas/ppm/escena1.ppm
+```
+En CMD:
+```bash
+start "" "escenas/ppm/escena1.ppm"
 ```
 
 ### Pruebas unitarias
