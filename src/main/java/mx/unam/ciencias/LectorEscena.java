@@ -94,7 +94,19 @@ public class LectorEscena {
             if (intensidad < 0) {
                 throw new IllegalArgumentException("La intensidad de una luz no puede ser negativa.");
             }
-            luces.add(new Luz(luzPosicion, intensidad));
+            
+            // El radio es opcional. Si no se indica, se considera como una luz puntual.
+            double radio = 0.0;
+            
+            if (datosLuz.has("radio")) {
+                radio = numero(datosLuz, "radio");
+            }
+            
+            if (radio < 0) {
+                throw new IllegalArgumentException("El radio de una luz no puede ser negativo.");
+            }
+            
+            luces.add(new Luz(luzPosicion, intensidad, radio));
         }
 
         // Figuras: esfera y plano.
