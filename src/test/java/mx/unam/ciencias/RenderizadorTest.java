@@ -221,6 +221,8 @@ public class RenderizadorTest {
         
         Escena escenaSinObstaculos = new Escena(List.of(), List.of(luz), new Vector3(0.6, 0.8,  1.0), 0.0);
         
+        int muestrasLuz = 16;
+        
         double contribucionCompleta = Renderizador.contribucionDeLuz(escenaSinObstaculos, impacto, luz);
         double contribucionParcial = Renderizador.contribucionDeLuz(escena, impacto, luz);
         
