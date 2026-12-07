@@ -35,4 +35,16 @@ public class LuzTest {
             () -> new Luz(posicion, 1.0, -0.5));
     }
     
+    // Prueba que comprueba que no se permitan radios infinitos o NaN
+    @Test
+    public void radioDebeSerFinito() {
+        Vector3 posicion = new Vector3(0, 5, -3);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> new Luz(posicion, 1.0, Double.POSITIVE_INFINITY));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> new Luz(posicion, 1.0, Double.NaN));
+    }
+    
 }
