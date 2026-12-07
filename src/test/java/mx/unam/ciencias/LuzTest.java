@@ -3,6 +3,8 @@ package mx.unam.ciencias;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 // Pruebas de la clase Luz.
 public class LuzTest {
 
@@ -47,4 +49,13 @@ public class LuzTest {
             () -> new Luz(posicion, 1.0, Double.NaN));
     }
     
+    // Prueba que comprueba que se genere la cantidad de puntos pedida.
+    @Test
+    public void generaLaCantidadDePuntosPedida() {
+        Luz luz = new Luz(new Vector3(0, 5, -3), 1.0, 2.0);
+        
+        List<Vector3> puntos = luz.puntosDeMuestreo(16);
+        
+        assertEquals(16, puntos.size());
+    }
 }
