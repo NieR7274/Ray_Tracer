@@ -11,6 +11,7 @@ import java.util.concurrent.Future;
 
 public class Renderizador {
 
+    private static final int MUESTRAS_LUZ = 16;   
     private static final double EPS = 1e-6;
 
     // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo
@@ -22,19 +23,37 @@ public class Renderizador {
 
         Interseccion h = choque.get();
         double luzTotal = escena.luzAmbiental();
-
+        
         for (Luz luz : escena.luces()) {
-            // direccion del punto hacia la luz (sin normalizar: t = 1 es la luz)
-            Vector3 haciaLuz = Vector3.restar(luz.posicion(), h.punto());
-
-            // rayo de sombra: si algo esta entre el punto y la luz, no aporta
-            if (escena.hayObstaculo(new Rayo(h.punto(), haciaLuz), EPS, 1.0)) {
-                continue;
+            // Obtenemos los puntos de muestreo de la luz.
+            List<Vector3> puntos = luz.puntosDeMuestreo(MUESTRAS_LUZ);
+            
+            double contribucionTotal = 0.0;
+            
+            //Checamos la contribucion de cada punto.
+            for (Vector3 puntoLuz : puntos) {
+            
+                // direccion desde la superficie hasta el punto de luz
+                Vector3 haciaLuz = Vector3.restar(puntoLuz, h.punto());
+                
+                // Calculamos el coseno entre la normal y la direccion
+                double coseno = Math.max(0.0, Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
+                
+                // Si la superficie no esta orientada hacia la luz ese punto no contribuye a la iluminacion
+                if (coseno == 0.0){
+                    continue;
+                }
+                
+                // Checamos si existe algun obstaculo entre la superficie y el punto de luz
+                Rayo rayoSombra = new Rayo(h.punto(), haciaLuz);
+                
+                if(!escena.hayObstaculo(rayoSombra, EPS, 1.0)) {
+                    contribucionTotal += luz.intensidad() * coseno;
+                }
             }
-
-            double coseno = Math.max(0.0,
-                    Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
-            luzTotal += luz.intensidad() * coseno;
+            
+            // Promediamos la contribucion de todos los puntos
+            luzTotal += contribucionTotal / puntos.size();
         }
 
         return limitar(Vector3.multiplicar(luzTotal, h.color()));
