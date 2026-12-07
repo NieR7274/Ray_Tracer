@@ -92,4 +92,15 @@ public class LuzTest {
         }
     }
     
+    // Prueba que comprueba que no se permitan cantidades de puntos no positivos
+    @Test
+    public void cantidadDePuntosDebeSerPositiva() {
+        Luz luz = new Luz(new Vector3(0, 5, -3), 1.0, 2.0);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> luz.puntosDeMuestreo(0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> luz.puntosDeMuestreo(-1));
+    }
 }
