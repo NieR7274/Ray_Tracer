@@ -77,4 +77,19 @@ public class LuzTest {
         }
     }
     
+    // Prueba que comprueba que una luz puntual genere todos sus puntos en su posicion.
+    @Test
+    public void luzPuntualGeneraPuntosEnSuPosicion() {
+        Vector3 posicion = new Vector3(0, 5, -3);
+        Luz luz = new Luz(posicion, 1.0);
+        
+        List<Vector3> puntos = luz.puntosDeMuestreo(8);
+        
+        for (Vector3 punto: puntos) {
+            assertEquals(posicion.x(), punto.x(), E);
+            assertEquals(posicion.y(), punto.y(), E);
+            assertEquals(posicion.z(), punto.z(), E);
+        }
+    }
+    
 }
