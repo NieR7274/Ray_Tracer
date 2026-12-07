@@ -25,5 +25,14 @@ public class LuzTest {
         
         assertEquals(0.5, luz.radio(), E);
     }
-
+    
+    // Prueba que comprueba que no se permitan radios negativos
+    @Test
+    public void radioNegativoNoEsValido() {
+        Vector3 posicion = new Vector3(0, 5, -3);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> new Luz(posicion, 1.0, -0.5));
+    }
+    
 }
