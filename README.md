@@ -3,15 +3,19 @@
 Proyecto final para la materia **Modelado y Programación** — Facultad de Ciencias, UNAM.
 
 ## Integrantes del equipo
-* Gabriel Lugo Rosete
-* Angel Aaron Lopez Cruz
-* Oscar Adolfo Jaimez Martinez
-* Jorge Guadalupe Mancilla Laguna
+- Gabriel Lugo Rosete
+- Angel Aaron Lopez Cruz
+- Oscar Adolfo Jaimez Martinez
+- Jorge Guadalupe Mancilla Laguna
 
 ## Lenguaje y herramientas
-* **Lenguaje:** Java 17
-* **Gestor de proyecto y dependencias:** Maven
-* **Bibliotecas externas permitidas:** Gson (lectura de escenas JSON) y JUnit 5 (pruebas unitarias)
+- **Lenguaje:** Java 17
+- **Gestor de proyecto y dependencias:** Maven
+- **Bibliotecas externas permitidas:** Gson (lectura de escenas JSON) y JUnit 5 (pruebas unitarias)
+
+## Escenas incluidas
+Los archivos de entrada base se encuentran en `escenas/Json/`:
+- `escena1.json`, `escena2.json`, `escena3.json`
 
 ## Compilación y ejecución
 
@@ -21,32 +25,38 @@ mvn clean package
 ```
 
 ### Ejecutar
-Con un numero especifico de hilos:
+Con un numero especifico de hilos (guardando la salida en `escenas/ppn/`):
 ```bash
-java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm --trabajadores 4
 ```
 
 Con todos los hilos disponibles automaticamente:
 ```bash
-java -jar target/raytracer.jar escena.json salida.ppm
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm
 ```
 
 ### Pruebas unitarias
 ```bash
 mvn test
 ```
+
 ## Extras implementados
 
+### Escenas de ejemplo (en `escenas/Json/`)
+- `figuras.json`:plano, esfera, cubo, triángulo y cilindro
+- `reflexion.json` y `escena2reflexion.json`: superficies reflejantes
+- `escena_sombras_suaves.json` y `escena3sombras_suaves.json`: sombras suaves
+- `combinacion.json`: escena completa con todos los extras integrados
 
-### 1. Multimuestreo 
-Lanza multiples rayos por pixel para suavizar los bordes de las figuras. El usuario indica la cantidad de muestras directamente al ejecutar el programa desde la terminal mediante la  `--muestras <numero>` (por defecto es `1`, sin multimuestreo).
+### 1. Multimuestreo
+Lanza multiples rayos por pixel para suavizar los bordes de las figuras. El usuario indica la cantidad de muestras directamente al ejecutar el programa desde la terminal mediante la bandera `--muestras <numero>` (por defecto es `1`, sin multimuestreo).
 
 ```bash
-java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4 --muestras 8
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1multimuestreo.ppm --trabajadores 4 --muestras 8
 ```
 
 ### 2. Sombras suaves
-En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo opcional `"radio"`. Si `"radio"` es `0` o no se escribe, la luz se comporta como una luz puntual normal con sombras duras.
+En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo opcional `"radio"`. Si `"radio"` es `0` o no se escribe, la luz se comporta como una luz puntual normal con sombras duras. Ademas, se puede controlar la cantidad de muestras de luz desde la terminal con `--muestras-luz <numero>`:
 
 ```json
 "luces": [
@@ -56,6 +66,10 @@ En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo
     "radio": 1.5
   }
 ]
+```
+
+```bash
+java -jar target/raytracer.jar escenas/Json/escena3sombras_suaves.json escenas/ppn/escena3sosombras_suaves.ppm --trabajadores 4 --muestras-luz 512
 ```
 
 ### 3. Reflexion (superficies tipo espejo)
