@@ -10,11 +10,20 @@ public class LuzTest {
     
     // Prueba que comprueba que siga funcionando el constructor original
     @Test
-    public void constructorOriginalCreaLuzPuntual(){
+    public void constructorOriginalCreaLuzPuntual() {
         Vector3 posicion = new Vector3(0, 5, -3);
         Luz luz = new Luz(posicion, 1.0);
         
         assertEquals(0.0, luz.radio(), E);
+    }
+    
+    // Prueba que comprueba que se puede crear una luz dando su radio
+    @Test
+    public void constructorPermiteCrearLuzDeArea() {
+        Vector3 posicion = new Vector3(0, 5, -3);
+        Luz luz = new Luz(posicion, 1.0, 0.5);
+        
+        assertEquals(0.5, luz.radio(), E);
     }
 
 }
