@@ -122,6 +122,10 @@ public class Vector3 {
 
     // Normaliza el vector para que tenga magnitud 1 conservando su direccion
     public static Vector3 vectorUnitario(Vector3 vector) {
+        
+        if (vector.magnitud() == 0.0) {
+        throw new IllegalArgumentException("No se puede normalizar un vector de magnitud cero.");
+        }
         return dividir(vector, vector.magnitud());
     }
 }

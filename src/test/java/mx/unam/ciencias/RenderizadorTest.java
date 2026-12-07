@@ -177,6 +177,56 @@ public class RenderizadorTest {
       
         return Vector3.dividir(suma, contador);
     }
+    
+    // Prueba que comprueba que una luz completamente visible aporte iluminacion.
+    @Test
+    public void luzSinObstaculosAportaIluminacion() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Escena escena = new Escena(List.of(), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        double contribucion = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertTrue(contribucion > 0.0);
+    }
+    
+    // Prueba que comprueba que una esfera bloquee todos los rayos hacia la luz.
+    @Test
+    public void obstaculoBloqueaCompletamenteLaLuz() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Figura esfera = new Esfera(new Vector3(0, 0, 2.5), 1.0, new Vector3(1, 0, 0));
+        
+        Escena escena = new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        double contribucion = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertEquals(0.0, contribucion, E);
+    }
+    
+    // Prueba que comprueba que un obstaculo bloquee solamente parte de los rayos.
+    @Test
+    public void obstaculoProduceIluminacionParcial() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Figura esfera = new Esfera(new Vector3(0, 0, 2.5), 0.2, new Vector3(1, 0, 0));
+        
+        Escena escena = new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        Escena escenaSinObstaculos = new Escena(List.of(), List.of(luz), new Vector3(0.6, 0.8,  1.0), 0.0);
+        
+        double contribucionCompleta = Renderizador.contribucionDeLuz(escenaSinObstaculos, impacto, luz);
+        double contribucionParcial = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertTrue(contribucionParcial > 0.0);
+        assertTrue(contribucionParcial < contribucionCompleta);
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
@@ -188,5 +238,9 @@ public class RenderizadorTest {
     private Camara crearCamara(int ancho, int alto) {
         return new Camara(
             new Vector3(0, 0, 0), new Vector3(0, 0, -1), 60, ancho, alto);
+    }
+    
+    private Interseccion crearInterseccion() {
+        return new Interseccion(new Vector3(0, 0, 0), new Vector3(0, 0, 1), 1.0, new Vector3(1, 1, 1));
     }
 }

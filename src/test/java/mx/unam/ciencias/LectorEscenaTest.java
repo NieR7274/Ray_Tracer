@@ -116,6 +116,7 @@ public class LectorEscenaTest {
         assertEquals(1, lector.escena().luces().size());
         assertEquals(5.0, lector.escena().luces().get(0).posicion().x());
         assertEquals(1.0, lector.escena().luces().get(0).intensidad());
+        assertEquals(0.0, lector.escena().luces().get(0).radio());
     }
     
     // Prueba que comprueba que se carguen las figuras de la escena verificando la interseccion de un rayo con la esfera.
@@ -237,6 +238,33 @@ public class LectorEscenaTest {
         try {
             LectorEscena.leer(archivo);
             fail("Se esperaba una IllegalArgumentException por tipo de objeto desconocido.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
+    
+    // Prueba que comprueba que se lea correctamente el radio de una luz de área.
+    @Test
+    public void leeRadioDeLuz() throws IOException {
+        String json = JSON_VALIDO.replace("\"intensidad\": 1.0", "\"intensidad\": 1.0, \n \"radio\": 1.5");
+        
+        Path archivo = crearArchivo(json);
+        
+        LectorEscena lector = LectorEscena.leer(archivo);
+        
+        assertEquals(1.5, lector.escena().luces().get(0).radio());
+    }
+    
+    // Prueba que comprueba que se rechace una luz con radio negativo
+    @Test
+    public void radioDeLuzInvalido() throws IOException {
+        String json = JSON_VALIDO.replace("\"intensidad\": 1.0", "\"intensidad\": 1.0, \n \"radio\": -1.0");
+        
+        Path archivo = crearArchivo(json);
+        
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por radio de luz negativo.");
         } 
         catch (IllegalArgumentException e) {
         }
