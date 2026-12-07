@@ -278,6 +278,28 @@ public class RenderizadorTest {
             assertEquals(secuencial[i].z(), paralelo[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que las versiones anteriores de lo métodos mantengan las 128 muestras de luz predeterminadas.
+    @Test
+    public void muestrasDeLuzPredeterminadasConservanElResultado() throws InterruptedException {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] secuencialPredeterminado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1);
+        Vector3[] secuencialParametro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 128);
+        Vector3[] paraleloPredeterminado = Renderizador.renderizar(escena, camara, 4, 4, 2, 1);
+        Vector3[] paraleloParametro = Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 128);
+        
+        for (int i = 0; i < secuencialPredeterminado.length; i++) {
+            assertEquals(secuencialPredeterminado[i].x(),secuencialParametro[i].x(), E);
+            assertEquals(secuencialPredeterminado[i].y(),secuencialParametro[i].y(), E);
+            assertEquals(secuencialPredeterminado[i].z(),secuencialParametro[i].z(), E);
+            
+            assertEquals(paraleloPredeterminado[i].x(),paraleloParametro[i].x(), E);
+            assertEquals(paraleloPredeterminado[i].y(),paraleloParametro[i].y(), E);
+            assertEquals(paraleloPredeterminado[i].z(),paraleloParametro[i].z(), E);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
