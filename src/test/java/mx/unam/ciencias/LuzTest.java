@@ -108,7 +108,7 @@ public class LuzTest {
     
     // Prueba que comprueba que los puntos se generen correctamente para discos con distintas orientaciones.
     @Test
-    public void puntosDeMuestreoRespetanDistintasOrientaciones() {
+    public void puntosDeMuestreoEnDistintasOrientaciones() {
         Vector3 posicion = new Vector3(1, 2, 3);
         
         Vector3[] normales = {
