@@ -2,6 +2,8 @@
 
 Proyecto final para la materia **Modelado y Programación** — Facultad de Ciencias, UNAM.
 
+> **Nota sobre las ramas del repositorio:** La rama `main` contiene la versión principal y completa del proyecto (con todos los extras integrados). Si se desea revisar únicamente el código base sin los extras, este se encuentra disponible en la rama `release/base`.
+
 ## Integrantes del equipo
 - Gabriel Lugo Rosete
 - Angel Aaron Lopez Cruz
@@ -43,7 +45,7 @@ mvn test
 ## Extras implementados
 
 ### Escenas de ejemplo (en `escenas/Json/`)
-- `figuras.json`:plano, esfera, cubo, triángulo y cilindro
+- `figuras.json`: plano, esfera, cubo, triángulo y cilindro
 - `reflexion.json` y `escena2reflexion.json`: superficies reflejantes
 - `escena_sombras_suaves.json` y `escena3sombras_suaves.json`: sombras suaves
 - `combinacion.json`: escena completa con todos los extras integrados
@@ -113,3 +115,6 @@ Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo
   "reflexion": 0.3
 }
 ```
+
+## Bibliografía
+- Shirley, P., Black, T. D., & Hollasch, S. (2025). *Ray Tracing in One Weekend* (Version 4.0.2). Disponible en: https://raytracing.github.io/books/RayTracingInOneWeekend.html
