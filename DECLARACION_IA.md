@@ -27,6 +27,8 @@
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
 
+Se uso Copilot.
+
 ---
 
 ## 2. Objetivo del uso
@@ -93,6 +95,8 @@ Que pruebas podrían ser necesarias para revisar esto nuevo de multimuestreo
 |Explicaciónes sobre iluminación difusa, sombras duras y sombras suaves. |Se aceptó su explicación teórica pero tuvo que ser adaptada al código |Me permitió le entender cómo se calculaba la contrbución de la luz y como una luz de área vista como un disco podía producir sombras más suaves con transiciones más graduales entre zonas y regiones más iluminadas y otras más sombreadas y más oscuaras. |Luz.java, Renderizador.java |
 |Propuesta para generar puntos de muestreo distribuidos sobre un disco usando una espiral de Vogel |Fue adaptada la idea para poder ser usada en el programa, además de ser necesarios otros cambios y consideraciones para que funcionara |Se usó la idea para distribuir las muestras sobre la superficie de una luz de área. Luego se tuvo que revisar la orientación del disco para que fuera perpendicular a la normal elegida y no dependeiera de un plano fijo, ya que la IA solo dió el caso y se basó en el plano XY por lo que fue necesario desechar esa parte y adaptarla a otras orientaciones |Luz.java |
 |Ideas y propuestas para pruebas sobre multimuestreo|Fueron adaptadas, algunas ideas fueron aceptadas para ser adaptadas como pruebas, otras tuvieron que ser modificadas más|Se usaron como ideas varias de ellas pra poder revisar el funcionamiento del multimuestreo, qie pruebas podrian ser relevantes, esto sucedio para otras pruebas y comprobaciones, como sombras suaves, o así poder revisar casos o hacer comprobaciones que no había considerado|RenderizadorTest.java|
+|Replicar apartados de  las pruebas de PlanoTest y EsferaTest|Se usaron variaos casos para las nuevas fuguras|Se nesesitaan verificar las mismas caracteristicas para tres nuevas figuras siendo un trabajo mas que nada repetitivo| CuboTest.java  PlanoTest.java  CilindroTest.java
+|Correccion de la orgtografia en el README y consultas sobre fallos en el formato| Fueron Aceptados| Se vio una clara mejoria en redaccion para un mejor entendimieto de la perdona que lo leea|README.md
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -150,3 +154,4 @@ Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimien
 | Nombre | Número de cuenta |
 |---|---|
 |Gabriel Lugo Rosete|323017523 |
+|Angel Aaron Lopez Cruz|426006422
