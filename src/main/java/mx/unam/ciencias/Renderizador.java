@@ -25,38 +25,44 @@ public class Renderizador {
         double luzTotal = escena.luzAmbiental();
         
         for (Luz luz : escena.luces()) {
-            // Obtenemos los puntos de muestreo de la luz.
-            List<Vector3> puntos = luz.puntosDeMuestreo(MUESTRAS_LUZ);
-            
-            double contribucionTotal = 0.0;
-            
-            //Checamos la contribucion de cada punto.
-            for (Vector3 puntoLuz : puntos) {
-            
-                // direccion desde la superficie hasta el punto de luz
-                Vector3 haciaLuz = Vector3.restar(puntoLuz, h.punto());
-                
-                // Calculamos el coseno entre la normal y la direccion
-                double coseno = Math.max(0.0, Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
-                
-                // Si la superficie no esta orientada hacia la luz ese punto no contribuye a la iluminacion
-                if (coseno == 0.0){
-                    continue;
-                }
-                
-                // Checamos si existe algun obstaculo entre la superficie y el punto de luz
-                Rayo rayoSombra = new Rayo(h.punto(), haciaLuz);
-                
-                if(!escena.hayObstaculo(rayoSombra, EPS, 1.0)) {
-                    contribucionTotal += luz.intensidad() * coseno;
-                }
-            }
-            
-            // Promediamos la contribucion de todos los puntos
-            luzTotal += contribucionTotal / puntos.size();
+            luzTotal += contribucionDeLuz(escena, h, luz);
         }
 
         return limitar(Vector3.multiplicar(luzTotal, h.color()));
+    }
+    
+    // Calcula la contribucion de una luz en un punto de interseccion.
+    private static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz){
+    
+        // Obtenemos los puntos de muestreo de la luz.
+        List<Vector3> puntos = luz.puntosDeMuestreo(MUESTRAS_LUZ);
+        
+        double contribucionTotal = 0.0;
+        
+        //Checamos la contribucion de cada punto.
+        for (Vector3 puntoLuz : puntos) {
+        
+            // direccion desde la superficie hasta el punto de luz
+            Vector3 haciaLuz = Vector3.restar(puntoLuz, h.punto());
+            
+            // Calculamos el coseno entre la normal y la direccion
+            double coseno = Math.max(0.0, Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
+            
+            // Si la superficie no esta orientada hacia la luz ese punto no contribuye a la iluminacion
+            if (coseno == 0.0) {
+                continue;
+            }
+            
+            // Checamos si existe algun obstaculo entre la superficie y el punto de luz
+            Rayo rayoSombra = new Rayo(h.punto(), haciaLuz);
+            
+            if(!escena.hayObstaculo(rayoSombra, EPS, 1.0)) {
+                contribucionTotal += luz.intensidad() * coseno;
+            }
+        }
+        
+        // Promediamos la contribucion de todos los puntos
+        return contribucionTotal / puntos.size();
     }
 
     /**
