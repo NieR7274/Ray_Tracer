@@ -38,3 +38,6 @@ java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm
 ```bash
 mvn test
 ```
+
+## Bibliografía
+- Shirley, P., Black, T. D., & Hollasch, S. (2025). *Ray Tracing in One Weekend* (Version 4.0.2). Disponible en: https://raytracing.github.io/books/RayTracingInOneWeekend.html[cite: 3]
