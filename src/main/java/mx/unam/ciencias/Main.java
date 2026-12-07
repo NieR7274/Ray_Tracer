@@ -13,7 +13,7 @@ public class Main {
 
         int trabajadores = Runtime.getRuntime().availableProcessors();
         int muestras = 1;
-        int muestrasLuz = 128;
+        int muestrasLuz = 1;
         
         for (int i = 2; i < args.length; i += 2) {
             try {
