@@ -105,4 +105,34 @@ public class LuzTest {
         assertThrows(IllegalArgumentException.class,
             () -> luz.puntosDeMuestreo(-1));
     }
+    
+    // Prueba que comprueba que los puntos se generen correctamente para discos con distintas orientaciones.
+    @Test
+    public void puntosDeMuestreoRespetanDistintasOrientaciones() {
+        Vector3 posicion = new Vector3(1, 2, 3);
+        
+        Vector3[] normales = {
+            new Vector3(1, 0, 0),
+            new Vector3(0, 1, 0),
+            new Vector3(0, 0, 1),
+            new Vector3(1, 1, 1)
+        };
+        
+        for (Vector3 normal : normales) {
+            Luz luz = new Luz(posicion, 1.0, 2.0, normal);
+            
+            List<Vector3> puntos = luz.puntosDeMuestreo(32);
+            
+            Vector3 normalUnitaria = Vector3.vectorUnitario(normal);
+            
+            for (Vector3 punto : puntos) {
+                Vector3 desplazamiento = Vector3.restar(punto, posicion);
+                
+                double distanciaAlPlano = Vector3.productoPunto(desplazamiento, normalUnitaria);
+                
+                assertEquals(0.0, distanciaAlPlano, E);
+                assertTrue(desplazamiento.magnitud() <= 2.0 + E);
+            }
+        }
+    }
 }
