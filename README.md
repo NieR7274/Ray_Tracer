@@ -35,3 +35,67 @@ java -jar target/raytracer.jar escena.json salida.ppm
 ```bash
 mvn test
 ```
+## Extras implementados
+
+
+### 1. Multimuestreo 
+Lanza multiples rayos por pixel para suavizar los bordes de las figuras. El usuario indica la cantidad de muestras directamente al ejecutar el programa desde la terminal mediante la  `--muestras <numero>` (por defecto es `1`, sin multimuestreo).
+
+```bash
+java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4 --muestras 8
+```
+
+### 2. Sombras suaves
+En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo opcional `"radio"`. Si `"radio"` es `0` o no se escribe, la luz se comporta como una luz puntual normal con sombras duras.
+
+```json
+"luces": [
+  {
+    "posicion": [-3, 5, 0],
+    "intensidad": 1.0,
+    "radio": 1.5
+  }
+]
+```
+
+### 3. Reflexion (superficies tipo espejo)
+En cualquier objeto dentro de `"objetos"` del JSON se puede agregar el campo opcional `"reflexion"` al final, con un valor entre `0.0` (mate, valor por defecto) y `1.0` (espejo).
+
+```json
+{
+  "tipo": "esfera",
+  "centro": [-1.6, 0, -4],
+  "radio": 1,
+  "color": [0.9, 0.9, 0.9],
+  "reflexion": 0.8
+}
+```
+
+### 4. Nuevas figuras geometricas
+Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo` y `cilindro` en el arreglo `"objetos"` del JSON (todos aceptan tambien el campo `"reflexion"`):
+
+```json
+{
+  "tipo": "cubo",
+  "centro": [0, 0, -3],
+  "longitud_lado": 0.5,
+  "color": [0.2, 0.2, 0.9],
+  "reflexion": 0.9
+},
+{
+  "tipo": "triangulo",
+  "vertice_a": [1, 1, -3],
+  "vertice_b": [2, 0, -3],
+  "vertice_c": [1, 2, -3],
+  "color": [0.9, 0.2, 0.3],
+  "reflexion": 0.5
+},
+{
+  "tipo": "cilindro",
+  "centroBase": [-2.5, -1, -3],
+  "radio": 0.5,
+  "altura": 2.5,
+  "color": [0.2, 0.8, 0.4],
+  "reflexion": 0.3
+}
+```

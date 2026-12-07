@@ -11,7 +11,7 @@ import java.util.concurrent.Future;
 
 public class Renderizador {
 
-    private static final int MUESTRAS_LUZ = 16;   
+    private static final int MUESTRAS_LUZ = 256;   
     private static final double EPS = 1e-6;
 
     // Maximo de rebotes de un rayo reflejado (evita recursion infinita entre espejos)
