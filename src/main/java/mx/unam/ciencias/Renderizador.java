@@ -32,7 +32,7 @@ public class Renderizador {
     }
     
     // Calcula la contribucion de una luz en un punto de interseccion.
-    private static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz){
+    static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz){
     
         // Obtenemos los puntos de muestreo de la luz.
         List<Vector3> puntos = luz.puntosDeMuestreo(MUESTRAS_LUZ);
