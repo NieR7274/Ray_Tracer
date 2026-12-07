@@ -116,6 +116,7 @@ public class LectorEscenaTest {
         assertEquals(1, lector.escena().luces().size());
         assertEquals(5.0, lector.escena().luces().get(0).posicion().x());
         assertEquals(1.0, lector.escena().luces().get(0).intensidad());
+        assertEquals(0.0, lector.escena().luces().get(0).radio());
     }
     
     // Prueba que comprueba que se carguen las figuras de la escena verificando la interseccion de un rayo con la esfera.
