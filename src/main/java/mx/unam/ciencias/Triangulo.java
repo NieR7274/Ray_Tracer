@@ -15,12 +15,14 @@ public class Triangulo implements Figura {
     // Flecha imaginaria que sale recta hacia afuera de la cara del triangulo (sirve para calcular la luz)
     private final Vector3 normal;
     private final Vector3 color;
+    private final double reflexion;
 
-    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color) {
+    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color, double reflexion) {
         this.verticeA = verticeA;
         this.verticeB = verticeB;
         this.verticeC = verticeC;
         this.color = color;
+        this.reflexion = reflexion;
 
         // Trazamos dos lados del triangulo partiendo desde la esquina A hacia B y hacia C
         Vector3 aristaUno = Vector3.restar(verticeB, verticeA);
@@ -88,6 +90,6 @@ public class Triangulo implements Figura {
         // para que siempre apunte hacia donde viene la luz o la camara
         Vector3 normalFinal = (Vector3.productoPunto(rayo.direccion(), normal) > 0) ? normal.negar() : normal;
 
-        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color));
+        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion));
     }
 }

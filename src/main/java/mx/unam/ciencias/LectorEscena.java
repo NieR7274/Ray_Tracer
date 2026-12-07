@@ -159,7 +159,7 @@ public class LectorEscena {
                     Vector3 verticeA = vector(datosObjeto, "vertice_a");
                     Vector3 verticeB = vector(datosObjeto, "vertice_b");
                     Vector3 verticeC = vector(datosObjeto, "vertice_c");
-                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color));
+                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color, reflexion));
                     break;
                 }
                 case "cilindro": {
