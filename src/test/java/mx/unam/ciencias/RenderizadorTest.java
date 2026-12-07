@@ -227,6 +227,25 @@ public class RenderizadorTest {
         assertTrue(contribucionParcial > 0.0);
         assertTrue(contribucionParcial < contribucionCompleta);
     }
+    
+    // Prueba que comprueba que la cantidad de muestras de luz deba ser positiva.
+    @Test
+    public void cantidadDeMuestrasDeLuzDebeSerPositiva() throws InterruptedException {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, -1));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 1, -1)); 
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
@@ -242,5 +261,14 @@ public class RenderizadorTest {
     
     private Interseccion crearInterseccion() {
         return new Interseccion(new Vector3(0, 0, 0), new Vector3(0, 0, 1), 1.0, new Vector3(1, 1, 1));
+    }
+    
+    // Método axuiliar que crear una escena con una esfera y una luz de área.
+    private Escena crearEscenaConLuz() {
+        Figura esfera = new Esfera( new Vector3(0, 0, -3), 1, new Vector3(0.9, 0.3, 0.2));
+        
+        Luz luz = new Luz(new Vector3(0, 0, 0), 1.0, 0.5);
+        
+        return new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.1);
     }
 }
