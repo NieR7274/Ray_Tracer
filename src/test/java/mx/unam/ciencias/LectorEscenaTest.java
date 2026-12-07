@@ -242,5 +242,17 @@ public class LectorEscenaTest {
         catch (IllegalArgumentException e) {
         }
     }
+    
+    // Prueba que comprueba que se lea correctamente el radio de una luz de área.
+    @Test
+    public void leeRadioDeLuz() throws IOException {
+        String json = JSON_VALIDO.replace("\"intensidad\": 1.0", "\"intensidad\": 1.0, \n \"radio\": 1.5");
+        
+        Path archivo = crearArchivo(json);
+        
+        LectorEscena lector = LectorEscena.leer(archivo);
+        
+        assertEquals(1.5, lector.escena().luces().get(0).radio());
+    }
 }
 
