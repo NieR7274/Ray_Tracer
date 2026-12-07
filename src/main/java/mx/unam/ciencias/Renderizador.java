@@ -11,7 +11,7 @@ import java.util.concurrent.Future;
 
 public class Renderizador {
 
-    private static final int MUESTRAS_LUZ = 256;   
+    private static final int MUESTRAS_LUZ_PREDETERMINADAS = 128;   
     private static final double EPS = 1e-6;
 
     // Maximo de rebotes de un rayo reflejado (evita recursion infinita entre espejos)
@@ -19,11 +19,13 @@ public class Renderizador {
 
     // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo,
     // mezclado con el color reflejado si la superficie refleja
+    //Calcula el color de un rayo utilizando las muestras de luz predeterminadas.
     public static Vector3 colorDeRayo(Escena escena, Rayo rayo) {
-        return colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA);
+        return colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA, MUESTRAS_LUZ_PREDETERMINADAS);
     }
-
-    private static Vector3 colorDeRayo(Escena escena, Rayo rayo, int rebotesRestantes) {
+    
+    // Calcula el color de un rayo con una cantidad determinada de muestras de luz
+    private static Vector3 colorDeRayo(Escena escena, Rayo rayo, int rebotesRestantes, int muestrasLuz) {
         Optional<Interseccion> choque = escena.masCercana(rayo, EPS, Double.POSITIVE_INFINITY);
         if (choque.isEmpty()) {
             return escena.fondo();
@@ -33,7 +35,7 @@ public class Renderizador {
         double luzTotal = escena.luzAmbiental();
         
         for (Luz luz : escena.luces()) {
-            luzTotal += contribucionDeLuz(escena, h, luz);
+            luzTotal += contribucionDeLuz(escena, h, luz, muestrasLuz);
         }
 
         Vector3 colorLocal = limitar(Vector3.multiplicar(luzTotal, h.color()));
@@ -51,7 +53,7 @@ public class Renderizador {
                 Vector3.multiplicar(2.0 * Vector3.productoPunto(d, n), n));
 
         Vector3 colorReflejado = colorDeRayo(escena, new Rayo(h.punto(), reflejada),
-                rebotesRestantes - 1);
+                rebotesRestantes - 1, muestrasLuz);
 
         // Mezcla: (1 - k) * color local + k * color reflejado
         return limitar(Vector3.sumar(
@@ -59,11 +61,17 @@ public class Renderizador {
                 Vector3.multiplicar(k, colorReflejado)));
     }
     
-    // Calcula la contribucion de una luz en un punto de interseccion.
+     // Calcula la contribucion de una luz en un punto de interseccio usando el número de muestras de luz predeterminadas
     static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz){
+        
+        return contribucionDeLuz(escena, h, luz, MUESTRAS_LUZ_PREDETERMINADAS);
+    }
+    
+    // Calcula la contribucion de una luz en un punto de interseccio usando la cantidad indicada de muestras de luz.
+    static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz, int muestrasLuz){
     
         // Obtenemos los puntos de muestreo de la luz.
-        List<Vector3> puntos = luz.puntosDeMuestreo(MUESTRAS_LUZ);
+        List<Vector3> puntos = luz.puntosDeMuestreo(muestrasLuz);
         
         double contribucionTotal = 0.0;
         
@@ -102,19 +110,28 @@ public class Renderizador {
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
         return renderizarSecuencial(escena, camara, ancho, alto, 1);
     }
-
+    
     /*
      * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
-     * indicada para cada pixel
+     * indicada para cada pixel y el número predeterminado de muestras de luz.
      */
     public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras) {
+    
+        return renderizarSecuencial(escena, camara, ancho, alto, muestras, MUESTRAS_LUZ_PREDETERMINADAS);
+     }
+     /*
+     * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
+     * indicada para cada pixel y el número indicado de muestras de luz.
+     */
+    public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras, int muestrasLuz) {
 
         validarParametros(ancho, alto, muestras);
+        validarMuestrasLuz(muestrasLuz);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
 
         for (int j = 0; j < alto; j++) {
-            calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
+            calcularRenglon(escena, camara, pixeles, ancho, j, muestras, muestrasLuz);
         }
 
         return pixeles;
@@ -127,34 +144,35 @@ public class Renderizador {
      *
      * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
      */
-    public static Vector3[] renderizar(Escena escena, Camara camara,
-                                       int ancho, int alto, int trabajadores)
-            throws InterruptedException {
-        if (trabajadores <= 0) {
-            throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
-        }
-        if (ancho <= 0 || alto <= 0) {
-            throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
-        }
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores) throws InterruptedException {
 
-        return renderizar(escena, camara, ancho, alto, trabajadores, 1);
+        return renderizar(escena, camara, ancho, alto, trabajadores, 1, MUESTRAS_LUZ_PREDETERMINADAS);
     }
 
     /**
-     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel.
+     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel. Utiliza la cantidad predeterminada de muestras de luz.
      * Cada trabajador calcula un grupo distinto de renglones.
      *
      * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
      */
-    public static Vector3[] renderizar(Escena escena, Camara camara,
-                                       int ancho, int alto, int trabajadores, int muestras)
-            throws InterruptedException {
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores, int muestras) throws InterruptedException {
+        return renderizar(escena, camara, ancho, alto, trabajadores, muestras, MUESTRAS_LUZ_PREDETERMINADAS);
+    }
+     
+    /**
+     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel. Utiliza la cantidad indicada de muestras de luz.
+     *
+     * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
+     */     
+     
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores, int muestras, int muestrasLuz) throws InterruptedException {
 
         if (trabajadores <= 0) {
             throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
         }
 
         validarParametros(ancho, alto, muestras);
+        validarMuestrasLuz(muestrasLuz);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
 
@@ -170,7 +188,7 @@ public class Renderizador {
 
             tareas.add(() -> {
                 for (int j = inicio; j < fin; j++) {
-                    calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
+                    calcularRenglon(escena, camara, pixeles, ancho, j, muestras, muestrasLuz);
                 }
                 return null;
             });
@@ -205,9 +223,9 @@ public class Renderizador {
 
     // Calcula todos los pixeles de un renglon y los guarda en sus posiciones.
     private static void calcularRenglon(Escena escena, Camara camara,
-                                        Vector3[] pixeles, int ancho, int j, int muestras) {
+                                        Vector3[] pixeles, int ancho, int j, int muestras, int muestrasLuz) {
         for (int i = 0; i < ancho; i++) {
-            pixeles[j * ancho + i] = colorDePixel(escena, camara, i, j, muestras);
+            pixeles[j * ancho + i] = colorDePixel(escena, camara, i, j, muestras, muestrasLuz);
         }
     }
 
@@ -220,7 +238,7 @@ public class Renderizador {
     }
 
     // Calcular el color de un pixel usando varias muestras.
-    private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras) {
+    private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras, int muestrasLuz) {
         Vector3 suma = new Vector3(0, 0, 0);
 
         int filas = Math.max(1, (int) Math.sqrt(muestras));
@@ -262,6 +280,13 @@ public class Renderizador {
 
         if (muestras <= 0) {
             throw new IllegalArgumentException("La cantidad de muestras debe ser positiva.");
+        }
+    }
+    
+    // Comprueba que la cantidad de muestras de luz sea positiva.
+    private static void validarMuestrasLuz(int muestrasLuz) {
+        if (muestrasLuz <= 0) {
+            throw new IllegalArgumentException("La cantidad de muestras de luz debe ser positiva");
         }
     }
 }
