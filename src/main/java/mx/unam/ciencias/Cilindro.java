@@ -28,6 +28,10 @@ public class Cilindro implements Figura {
         this.reflexion = reflexion;
     }
 
+    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color) {
+        this(centroBase, radio, altura, color, 0.0);
+    }
+
     @Override
     public Optional<Interseccion> intersectar(Rayo rayo, double distanciaMinima, double distanciaMaxima) {
         double distanciaMasCercana = distanciaMaxima;

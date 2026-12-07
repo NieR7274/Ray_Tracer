@@ -40,6 +40,10 @@ public class Triangulo implements Figura {
         this.normal = Vector3.vectorUnitario(productoVectorial);
     }
 
+    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color) {
+        this(verticeA, verticeB, verticeC, color, 0.0);
+    }
+
     @Override
     public Optional<Interseccion> intersectar(Rayo rayo, double distanciaMinima, double distanciaMaxima) {
         // Calculamos los dos lados del triangulo que nacen en la esquina A
