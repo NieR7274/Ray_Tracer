@@ -254,5 +254,20 @@ public class LectorEscenaTest {
         
         assertEquals(1.5, lector.escena().luces().get(0).radio());
     }
+    
+    // Prueba que comprueba que se rechace una luz con radio negativo
+    @Test
+    public void radioDeLuzInvalido() throws IOException {
+        String json = JSON_VALIDO.replace("\"intensidad\": 1.0", "\"intensidad\": 1.0, \n \"radio\": -1.0");
+        
+        Path archivo = crearArchivo(json);
+        
+        try {
+            LectorEscena.leer(archivo);
+            fail("Se esperaba una IllegalArgumentException por radio de luz negativo.");
+        } 
+        catch (IllegalArgumentException e) {
+        }
+    }
 }
 
