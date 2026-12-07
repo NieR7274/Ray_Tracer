@@ -62,18 +62,20 @@ public class LuzTest {
     // Prueba que comprueba que todos los puntos generados pertenecen al disco.
     @Test
     public void puntosDeMuestreoEstanDentroDelDisco() {
-        Luz luz = new Luz(new Vector3(0, 5, -3), 1.0, 2.0);
+        Vector3 posicion = new Vector3(0, 5, -3);
+        Vector3 normal = new Vector3(0, 1, 0);
+        
+        Luz luz = new Luz(posicion, 1.0, 2.0, normal);
         
         List<Vector3> puntos = luz.puntosDeMuestreo(16);
         
         for (Vector3 punto : puntos) {
-            double dx = punto.x() - luz.posicion().x();
-            double dy = punto.y() - luz.posicion().y();
-            
-            double distancia = Math.sqrt(dx * dx + dy * dy);
+            Vector3 desplazamiento = Vector3.restar(punto, posicion);
+            double distancia = desplazamiento.magnitud();
+            double distanciaAlPlano = Vector3.productoPunto(desplazamiento, normal);
             
             assertTrue(distancia <= luz.radio() + E);
-            assertEquals(luz.posicion().z(), punto.z(), E);    
+            assertEquals(0.0, distanciaAlPlano, E);    
         }
     }
     
