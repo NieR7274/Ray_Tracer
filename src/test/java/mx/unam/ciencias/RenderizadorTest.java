@@ -261,6 +261,23 @@ public class RenderizadorTest {
             assertNotNull(pixel);
         }
     }
+    
+    // Prueba que comprueba que el renderizado paralelo y secuencial producen la misma imagen usando las mismas muestras de luz.
+    @Test
+    public void renderizadoParaleloCOnMuestrasDeLuzProduceLaMismaImagen() throws InterruptedException{
+        Escena escena = crearEscenaConLuz();
+        Camara camara= crearCamara(8, 8);
+        Vector3[] secuencial = Renderizador.renderizarSecuencial(escena, camara, 8, 8, 1, 64);
+        Vector3[] paralelo = Renderizador.renderizar(escena, camara, 8, 8, 4, 1, 64);
+        
+        assertEquals(secuencial.length, paralelo.length);
+        
+        for (int i = 0; i < secuencial.length; i++) {
+            assertEquals(secuencial[i].x(), paralelo[i].x(), E);
+            assertEquals(secuencial[i].y(), paralelo[i].y(), E);
+            assertEquals(secuencial[i].z(), paralelo[i].z(), E);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
