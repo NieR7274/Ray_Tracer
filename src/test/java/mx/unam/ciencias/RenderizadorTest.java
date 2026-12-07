@@ -305,6 +305,21 @@ public class RenderizadorTest {
             assertEquals(paraleloPredeterminado[i].z(),paraleloParametro[i].z(), E);
         }
     }
+    
+    // Prueba que comprueba que 1 es un valor válido para el número de muestras de luz
+    @Test
+    public void unaMuestraDeLuzEsValida() {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] pixeles = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 1);
+        
+        assertEquals(16, pixeles.length);
+        
+        for (Vector3 pixel: pixeles){
+            assertNotNull(pixel);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
