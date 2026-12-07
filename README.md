@@ -3,15 +3,18 @@
 Proyecto final para la materia **Modelado y Programación** — Facultad de Ciencias, UNAM.
 
 ## Integrantes del equipo
-* Gaberiel Lugo Rocete
-* Angel Aaron Lopez Cruz
-* Oscar Adolfo Jaimez Martinez
-* Jorge Guadalupe Mancilla Laguna
+- Gabriel Lugo Rosete
+- Angel Aaron Lopez Cruz
+- Oscar Adolfo Jaimez Martinez
+- Jorge Guadalupe Mancilla Laguna
 
 ## Lenguaje y herramientas
-* **Lenguaje:** Java 17
-* **Gestor de proyecto y dependencias:** Maven
-* **Bibliotecas externas permitidas:** Gson (lectura de escenas JSON) y JUnit 5 (pruebas unitarias)
+- **Lenguaje:** Java 17
+- **Gestor de proyecto y dependencias:** Maven
+- **Bibliotecas externas permitidas:** Gson (lectura de escenas JSON) y JUnit 5 (pruebas unitarias)
+
+## Escenas incluidas
+- `escenas/Json/`: Archivos de entrada en formato JSON (`escena1.json`, `escena2.json`, `escena3.json`).
 
 ## Compilación y ejecución
 
@@ -21,14 +24,14 @@ mvn clean package
 ```
 
 ### Ejecutar
-Con un numero especifico de hilos:
+Con un numero especifico de hilos (guardando la salida en la carpeta `escenas/ppn/`):
 ```bash
-java -jar target/raytracer.jar escena.json salida.ppm --trabajadores 4
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm --trabajadores 4
 ```
 
 Con todos los hilos disponibles automaticamente:
 ```bash
-java -jar target/raytracer.jar escena.json salida.ppm
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm
 ```
 
 ### Pruebas unitarias
