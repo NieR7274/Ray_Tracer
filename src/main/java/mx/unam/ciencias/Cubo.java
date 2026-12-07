@@ -8,8 +8,9 @@ public class Cubo implements Figura {
     private final Vector3 esquinaMinima;
     private final Vector3 esquinaMaxima;
     private final Vector3 color;
+    private final double reflexion;
 
-    public Cubo(Vector3 centro, double longitudLado, Vector3 color) {
+    public Cubo(Vector3 centro, double longitudLado, Vector3 color, double reflexion) {
         if (longitudLado <= 0) {
             throw new IllegalArgumentException("La longitud del lado del cubo debe ser mayor a cero");
         }
@@ -25,6 +26,12 @@ public class Cubo implements Figura {
             centro.z() + mitadLado
         );
         this.color = color;
+        this.reflexion = reflexion;
+    }
+
+    // Cubo sin reflexion
+    public Cubo(Vector3 centro, double longitudLado, Vector3 color) {
+        this(centro, longitudLado, color, 0.0);
     }
 
     @Override
@@ -96,7 +103,7 @@ public class Cubo implements Figura {
         Vector3 normalSuperficie = calcularNormalSuperficie(puntoInterseccion);
         Vector3 normalFinal = impactoDesdeAdentro ? normalSuperficie.negar() : normalSuperficie;
 
-        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color));
+        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion));
     }
 
     private Vector3 calcularNormalSuperficie(Vector3 punto) {

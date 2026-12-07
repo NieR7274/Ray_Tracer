@@ -152,7 +152,7 @@ public class LectorEscena {
                     if (longitudLado <= 0) {
                         throw new IllegalArgumentException("La longitud del lado de un cubo debe ser positiva.");
                     }
-                    figuras.add(new Cubo(centro, longitudLado, color));
+                    figuras.add(new Cubo(centro, longitudLado, color, reflexion));
                     break;
                 }
                 case "triangulo": {
