@@ -3,7 +3,7 @@
 Proyecto final para la materia **Modelado y Programación** — Facultad de Ciencias, UNAM.
 
 ## Integrantes del equipo
-* Gaberiel Lugo Rocete
+* Gabriel Lugo Rosete
 * Angel Aaron Lopez Cruz
 * Oscar Adolfo Jaimez Martinez
 * Jorge Guadalupe Mancilla Laguna
