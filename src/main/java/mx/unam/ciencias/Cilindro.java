@@ -12,8 +12,9 @@ public class Cilindro implements Figura {
     private final double radio;
     private final double altura;
     private final Vector3 color;
+    private final double reflexion;
 
-    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color) {
+    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color, double reflexion) {
         if (radio <= 0) {
             throw new IllegalArgumentException("El radio del cilindro debe ser mayor a cero");
         }
@@ -24,6 +25,7 @@ public class Cilindro implements Figura {
         this.radio = radio;
         this.altura = altura;
         this.color = color;
+        this.reflexion = reflexion;
     }
 
     @Override
@@ -153,6 +155,6 @@ public class Cilindro implements Figura {
         }
 
         Vector3 puntoInterseccion = rayo.en(distanciaMasCercana);
-        return Optional.of(new Interseccion(puntoInterseccion, normalMasCercana, distanciaMasCercana, color));
+        return Optional.of(new Interseccion(puntoInterseccion, normalMasCercana, distanciaMasCercana, color, reflexion));
     }
 }

@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: mx.unam.ciencias.LectorEscenaTest
 -------------------------------------------------------------------------------
-Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in mx.unam.ciencias.LectorEscenaTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in mx.unam.ciencias.LectorEscenaTest

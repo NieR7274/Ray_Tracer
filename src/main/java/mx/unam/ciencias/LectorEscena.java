@@ -172,7 +172,7 @@ public class LectorEscena {
                     if (altura <= 0) {
                         throw new IllegalArgumentException("La altura de un cilindro debe ser positiva.");
                     }
-                    figuras.add(new Cilindro(centroBase, radio, altura, color));
+                    figuras.add(new Cilindro(centroBase, radio, altura, color, reflexion));
                     break;
                 }
                 default:
