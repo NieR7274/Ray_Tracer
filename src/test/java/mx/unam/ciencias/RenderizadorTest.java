@@ -246,6 +246,21 @@ public class RenderizadorTest {
         assertThrows(IllegalArgumentException.class,
             () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 1, -1)); 
     }
+    
+    // Prueba que comprueba que el renderizado secuencial permita indicar las muestras de luz.
+    @Test
+    public void renderizadoSecuencialAcepetaMuestrasDeLuz() {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] pixeles = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 64);
+        
+        assertEquals(16, pixeles.length);
+        
+        for (Vector3 pixel : pixeles) {
+            assertNotNull(pixel);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
