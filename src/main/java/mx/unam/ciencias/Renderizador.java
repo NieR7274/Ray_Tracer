@@ -261,7 +261,7 @@ public class Renderizador {
 
                 Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
 
-                Vector3 color = colorDeRayo(escena, rayo);
+                Vector3 color = colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA, muestrasLuz);
 
                 suma = Vector3.sumar(suma, color);
 
