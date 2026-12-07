@@ -36,27 +36,21 @@ public class Camara {
 
     // Rayo que sale de la camara y pasa por el centro del pixel (i, j)
     public Rayo rayo(int i, int j) {
-        return rayo(i, j, 0.5, 0.5);
-    }
-    
-    //Rayo que sale de la camara y pasa por un punto del pixel 
-    public Rayo rayo(int i, int j, double desplazamientoX, double desplazamientoY) {
-    
-    if (i < 0 || i >= ancho || j < 0 || j>= alto)
-      throw new IllegalArgumentException("El pixel está fuera de la imagen.");
-      
-    if (!Double.isFinite(desplazamientoX) || !Double.isFinite(desplazamientoY) ||
-        desplazamientoX < 0 || desplazamientoX >=1 || 
-        desplazamientoY < 0 || desplazamientoY >= 1)
-        throw new IllegalArgumentException("Desplazamiento invalido.");
-        
-    double px = (2.0 * (i + desplazamientoX) / ancho - 1.0) * mitadAncho;
-    double py = (1.0 - 2.0 * (j + desplazamientoY) / alto) * mitadAlto;
-    
-    Vector3 desplazamiento = Vector3.sumar(Vector3.multiplicar(px, derecha), Vector3.multiplicar(py, arriba));
-    
-    Vector3 direccion = Vector3.vectorUnitario(Vector3.sumar(adelante, desplazamiento));
-    
-    return new Rayo(origen, direccion);
+        if (i < 0 || i >= ancho || j < 0 || j >= alto) {
+            throw new IndexOutOfBoundsException("El pixel esta fuera de la imagen.");
+        }
+
+        double px = (2.0 * (i + 0.5) / ancho - 1.0) * mitadAncho;
+        double py = (1.0 - 2.0 * (j + 0.5) / alto) * mitadAlto;
+
+        Vector3 desplazamiento = Vector3.sumar(
+            Vector3.multiplicar(px, derecha),
+            Vector3.multiplicar(py, arriba)
+        );
+        Vector3 direccion = Vector3.vectorUnitario(
+            Vector3.sumar(adelante, desplazamiento)
+        );
+
+        return new Rayo(origen, direccion);
     }
 }
