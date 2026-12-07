@@ -223,8 +223,8 @@ public class RenderizadorTest {
         
         int muestrasLuz = 16;
         
-        double contribucionCompleta = Renderizador.contribucionDeLuz(escenaSinObstaculos, impacto, luz);
-        double contribucionParcial = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        double contribucionCompleta = Renderizador.contribucionDeLuz(escenaSinObstaculos, impacto, luz, muestrasLuz);
+        double contribucionParcial = Renderizador.contribucionDeLuz(escena, impacto, luz, muestrasLuz);
         
         assertTrue(contribucionParcial > 0.0);
         assertTrue(contribucionParcial < contribucionCompleta);
@@ -288,9 +288,12 @@ public class RenderizadorTest {
         Camara camara = crearCamara(4, 4);
         
         Vector3[] secuencialPredeterminado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1);
-        Vector3[] secuencialParametro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 128);
+        Vector3[] secuencialParametro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 1);
         Vector3[] paraleloPredeterminado = Renderizador.renderizar(escena, camara, 4, 4, 2, 1);
-        Vector3[] paraleloParametro = Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 128);
+        Vector3[] paraleloParametro = Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 1);
+        
+        assertEquals(secuencialPredeterminado.length, secuencialParametro.length);
+        assertEquals(paraleloPredeterminado.length, paraleloParametro.length);
         
         for (int i = 0; i < secuencialPredeterminado.length; i++) {
             assertEquals(secuencialPredeterminado[i].x(),secuencialParametro[i].x(), E);
