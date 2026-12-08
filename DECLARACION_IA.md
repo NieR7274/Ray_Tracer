@@ -19,7 +19,7 @@
 |---|---|
 |MathGPT|GPT-4o|
 | ChatGPT | GPT-6 Luna |
-| Claude (Anthropic) | [confirma el modelo que ves en la app; Claude Sonnet 5.5] |
+| Claude (Anthropic) | Claude Sonnet 5.5 |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
