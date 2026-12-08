@@ -16,6 +16,7 @@
 ## 1. Herramienta(s) utilizada(s)
 
 | Herramienta | Versión o modelo, si lo saben |
+|---|---|
 |MathGPT|GPT-4o|
 | ChatGPT | GPT-6 Luna |
 | Claude (Anthropic) | [confirma el modelo que ves en la app; Claude Sonnet 5.5] |
@@ -30,6 +31,7 @@ Se uso Copilot.
 ## 2. Objetivo del uso
 
 | Para qué la usamos | En qué parte del entregable |
+|---|---|
 |Cálculo de coordenadas y colores para las 3 escenas de prueba obligatorias.|`escenas/escena1.json`, `escenas/escena2.json` y `escenas/escena3.json`.|
 |Para entender la configuración del proyecto con Maven, la estructura del pom.xml y como usar bibliotecas externas en él |pom.xml|
 |Para entender cómo funciona Gson, el como leer archivos JSON y poder usarlo para obtener propiedades y convertir los datos en objetos de las clases |LectorEscena.java|
@@ -109,6 +111,7 @@ cabe mencionar que las escenas las estan guardando en 'foto'
 **Éste es el punto que más pesa.**
 
 | Qué produjo la herramienta | ¿Aceptado, modificado o descartado? | Por qué | Dónde quedó (archivo / commit) |
+|---|---|---|---|
 |Composición geométrica de 3 esferas sobre un plano para `escena1.json` con una fuente de luz.|Aceptado|Dejo que se verificara el funcionamiento del modeloy la proyeccion de las sombras sin sobrecargar el calculo inicial|`escenas/escena1.json`|
 |Escena inicial con fondo blanco y objetos muy cercanos| Descartado | El fondo claro saturaba el calculo y el volumen visaul|`escenas/escena3.json`|
 |Explicaciones sobre el funcionameinto de Maven, el archivo pom.xml y las dependencias. |Se usó como una guía para poder aprender como funcionaban estos elementos y así poder usarlos de forma correcta |Porque me permitió el enteneder para qué sirve Maven, cómo se declaran las dependencias, cómo se usa e implementa Gson para archivos JSON |pom.xml |
@@ -177,6 +180,7 @@ Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimien
 > independientemente de las herramientas que hayamos utilizado.
 
 | Nombre | Número de cuenta |
+|---|---|
 |Jorge Guadalupe Mancilla Laguna | 321258403 |
 |Gabriel Lugo Rosete|323017523 |
 |Angel Aaron Lopez Cruz|426006422 |
