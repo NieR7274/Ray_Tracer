@@ -117,13 +117,17 @@
       "tipo": "cubo",
       "centro": [-1.6, -0.82, 1.0],
       "longitud_lado": 0.36,
-      "color": [0.05, 0.95, 0.95]
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
     },
     {
       "tipo": "cubo",
       "centro": [1.6, -0.82, 1.0],
       "longitud_lado": 0.36,
-      "color": [0.05, 0.95, 0.95]
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
     },
     {
       "tipo": "cubo",
@@ -141,13 +145,17 @@
       "tipo": "cubo",
       "centro": [-1.6, -0.82, -3.0],
       "longitud_lado": 0.36,
-      "color": [0.05, 0.95, 0.95]
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
     },
     {
       "tipo": "cubo",
       "centro": [1.6, -0.82, -3.0],
       "longitud_lado": 0.36,
-      "color": [0.05, 0.95, 0.95]
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
     },
     {
       "tipo": "cubo",
@@ -300,10 +308,11 @@
     },
     {
       "tipo": "esfera",
-      "centro": [-3.4, 1.72, -2.0],
-      "radio": 0.32,
-      "color": [0.98, 0.20, 0.75],
-      "reflexion": 0.80
+      "centro": [-3.4, 1.85, -2.0],
+      "radio": 0.45,
+      "color": [0.98, 0.85, 0.95],
+      "transparencia": 0.90,
+      "indice_refraccion": 1.5
     },
 
     {
@@ -321,10 +330,11 @@
     },
     {
       "tipo": "esfera",
-      "centro": [3.4, 1.72, -2.0],
-      "radio": 0.32,
-      "color": [0.05, 0.95, 0.95],
-      "reflexion": 0.80
+      "centro": [3.4, 1.85, -2.0],
+      "radio": 0.45,
+      "color": [0.85, 0.98, 1.0],
+      "transparencia": 0.90,
+      "indice_refraccion": 1.5
     }
   ]
 }
