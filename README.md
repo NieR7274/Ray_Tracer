@@ -26,12 +26,12 @@ mvn clean package
 ### Ejecutar
 Con un numero especifico de hilos (guardando la salida en la carpeta `escenas/ppn/`):
 ```bash
-java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm --trabajadores 4
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/escena1.ppm --trabajadores 4
 ```
 
 Con todos los hilos disponibles automaticamente:
 ```bash
-java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1.ppm
+java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/escena1.ppm
 ```
 
 ### Pruebas unitarias
