@@ -178,7 +178,8 @@ Para generar la escena con todos los extras integrados:
 java -jar target/raytracer.jar escenas/Json/combinacion.json escenas/ppm/combinacion.ppm --trabajadores 4 --muestras 4 --muestras-luz 16
 ```
 
-Para convertir un `.ppm` a `.png` (ImageMagick):
+Para convertir un `.ppm` a `.png` (Solo si tiene ImageMagick, sino hay que instalarlo con  `sudo apt install imagemagick`
+):
 
 ```bash
 magick escenas/ppm/escena1.ppm escenas/Png/escena1.png
