@@ -4,39 +4,28 @@
 **Integrantes:**
 **Fecha:**
 
-> Esta declaración es obligatoria en toda tarea, práctica y en el proyecto final.
-> **No da ni quita puntos**: es un reporte adicional que se revisa aparte y se
-> devuelve con comentarios. **No se evalúa cuánta IA usaron**, sino si pueden
-> dar cuenta de lo que entregaron.
-
 ---
 
 ## 0. ¿Se usó IA en esta actividad?
 
 - [ ] **No.** Firmen la última sección y terminen. Con eso queda completa.
-- [ ] **Sí.** Contesten los cinco puntos.
+- [X] **Sí.** Contesten los cinco puntos.
 
 ---
 
 ## 1. Herramienta(s) utilizada(s)
 
 | Herramienta | Versión o modelo, si lo saben |
-|---|---|
+|MathGPT|GPT-4o|
 | | |
-
-> Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
-> fue eso, basta con decirlo en un renglón y seguir al punto 4.
 
 ---
 
 ## 2. Objetivo del uso
 
 | Para qué la usamos | En qué parte del entregable |
-|---|---|
+|Cálculo de coordenadas y colores para las 3 escenas de prueba obligatorias.|`escenas/escena1.json`, `escenas/escena2.json` y `escenas/escena3.json`.|
 | | |
-
-> Sean específicos. *"Para la tarea"* no dice nada.
-> *"Para generar las pruebas de `minimo_de_llaves`"* sí.
 
 ---
 
@@ -45,11 +34,7 @@
 Textuales, tal como los escribieron. No los limpien ni los reescriban.
 
 ```
-(prompt 1)
-```
-
-```
-(prompt 2)
+Podrias darme ejemplos de ajustes de coordenada, sombras y colores para generar escenas con esferas y proyecciones de luz desde diversos angulos
 ```
 
 ---
@@ -59,32 +44,18 @@ Textuales, tal como los escribieron. No los limpien ni los reescriban.
 **Éste es el punto que más pesa.**
 
 | Qué produjo la herramienta | ¿Aceptado, modificado o descartado? | Por qué | Dónde quedó (archivo / commit) |
-|---|---|---|---|
-| | | | |
-
-> **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
-> Una declaración donde todo se aceptó sin cambios es una declaración que
-> no muestra criterio.
+|Composición geométrica de 3 esferas sobre un plano para `escena1.json` con una fuente de luz.|Aceptado|Dejo que se verificara el funcionamiento del modeloy la proyeccion de las sombras sin sobrecargar el calculo inicial|`escenas/escena1.json`|
+|Escena inicial con fondo blanco y objetos muy cercanos| Descartado | El fondo claro saturaba el calculo y el volumen visaul|`escenas/escena3.json`|
 
 ### 4.1 Si la usaron para el análisis: el contraste
 
 Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
-| | |
-|---|---|
-| ¿Qué encontró la herramienta que ustedes **no** habían notado? | |
-| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | |
-
-> La segunda es la que más nos interesa. Una herramienta suele no señalar la
-> duplicación de código, porque el programa funciona igual. Ustedes ya saben
-> por qué eso sí importa.
->
-> Si no usaron IA para el análisis, escriban *"no aplica"*.
+*"no aplica"*
 
 ### 4.2 ¿Cómo verificaron que lo que incorporaron era correcto?
 
-> Una prueba que escribieron, una ejecución, un contraste contra las notas de
-> clase o contra el enunciado. *"Lo revisamos"* no es una verificación.
+Se verificó ejecutando el renderizador sobre cada archivo JSON, inspeccionando visualmente los archivos PPm.
 
 ---
 
@@ -92,9 +63,7 @@ Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
 ### 5.1 ¿Qué limitación concreta observaron **en esta actividad**?
 
-> Concreta. No *"a veces se equivoca"*, sino *"propuso pruebas sólo para
-> m = 4 y nunca para órdenes impares, porque no conocía la definición del
-> laboratorio"*.
+La herramienta no cuenta con motor grafico entonces se tenia que compilar y revisar por cuenta propia.
 
 ### 5.2 ¿Qué harían distinto la próxima vez?
 
@@ -106,5 +75,5 @@ Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 > independientemente de las herramientas que hayamos utilizado.
 
 | Nombre | Número de cuenta |
-|---|---|
+|Jorge Guadalupe Mancilla Laguna | 321258403 |
 | | |
