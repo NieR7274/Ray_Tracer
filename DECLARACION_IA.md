@@ -23,6 +23,7 @@
 | Herramienta | Versión o modelo, si lo saben |
 |---|---|
 | ChatGPT | GPT-6 Luna |
+| Claude (Anthropic) | [confirma el modelo que ves en la app; Claude Sonnet 5.5] |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
@@ -42,6 +43,11 @@ Se uso Copilot.
 |Para entender el multimuestreo, como funciona matemáticamente y así poder utilizar varios rayos por pixel |Camara.java y Renderizador.java|
 |Para entender las sombras suaves, como era la iluminación utilizada, la diferencia entre luces puntuales y luces de área y cómo funcionaban las sombras suaves |Luz.java, Renderizador.java y Escena.java|
 |Para entender cómo diseñar y realizar algunas de las pruebas unitarias, ideas para pruebas a añadir, que comportamiento revisaban y revisar algunos errores de compilación y ejecución |Clases sobre pruebas como LuzTest.java, CamaraTest.java, LectorEscenaTest.java, etc.|
+|(Claude) Para resolver un error de git al cambiar de rama (la carpeta `target/` de Maven estaba versionada) y entender el origen de `origin/develop` al crear `feature/refraccion` |Flujo de ramas del repositorio |
+|(Claude) Para implementar el extra de refracción (ley de Snell, reflexión total interna y aproximación de Fresnel) en esferas y cubos, con los campos opcionales `transparencia` e `indice_refraccion` |Interseccion.java, Esfera.java, Cubo.java, LectorEscena.java y Renderizador.java |
+|(Claude) Para generar pruebas unitarias de la refracción |RefraccionTest.java |
+|(Claude) Para diseñar una escena de ejemplo con una esfera de vidrio |escenas/Json, escenas/ppm y escenas/Png (vidrio) |
+|(Claude) Para saber hacia qué rama abrir el pull request de la feature (`develop` en vez de `main`) |Pull request de feature/refraccion |
 
 > Sean específicos. *"Para la tarea"* no dice nada.
 > *"Para generar las pruebas de `minimo_de_llaves`"* sí.
@@ -79,6 +85,28 @@ Que es la espiral de Vogel, como sirve para el muestreo y poder obtener sombras 
 ```
 Que pruebas podrían ser necesarias para revisar esto nuevo de multimuestreo
 ```
+
+**Prompts usados con Claude (refracción y git)**, textuales:
+
+```
+porque me dices origin/develop
+```
+```
+es que estoy lo estamos haciendo en equipos.  deja te paso lo otros documentos. 
+cabe destacar que segun ya tenemos todo, incuyendo lo de reflexion y sombras suaves, multimuestreo y yo lo que quiero hacer es refraccion. Nos hace falta algo con base a lo que nos pide el Docs?
+```
+```
+te mando lo faltante que tengo. Tengo duda sobre como lo podría implementar con lo de Reflexión
+```
+```
+no he movido nada de mi codes, ya no entendí la parte que me explicabas sobre renderizador
+```
+```
+cabe mencionar que las escenas las estan guardando en 'foto'
+```
+
+
+[Además pegué la salida de terminal de `git status` y del error de `git checkout -b feature/refraccion origin/develop`, y después la de `mvn clean package`, y subí una captura del pull request abierto contra `main`; esos mensajes no tenían más texto.]
 ---
 
 ## 4. Cómo se incorporó o se descartó lo obtenido
@@ -97,6 +125,10 @@ Que pruebas podrían ser necesarias para revisar esto nuevo de multimuestreo
 |Ideas y propuestas para pruebas sobre multimuestreo|Fueron adaptadas, algunas ideas fueron aceptadas para ser adaptadas como pruebas, otras tuvieron que ser modificadas más|Se usaron como ideas varias de ellas pra poder revisar el funcionamiento del multimuestreo, qie pruebas podrian ser relevantes, esto sucedio para otras pruebas y comprobaciones, como sombras suaves, o así poder revisar casos o hacer comprobaciones que no había considerado|RenderizadorTest.java|
 |Replicar apartados de  las pruebas de PlanoTest y EsferaTest|Se usaron variaos casos para las nuevas fuguras|Se nesesitaan verificar las mismas caracteristicas para tres nuevas figuras siendo un trabajo mas que nada repetitivo| CuboTest.java  PlanoTest.java  CilindroTest.java
 |Correccion de la orgtografia en el README y consultas sobre fallos en el formato| Fueron Aceptados| Se vio una clara mejoria en redaccion para un mejor entendimieto de la perdona que lo leea|README.md
+|(Claude) Explicación de por qué git no dejaba cambiar de rama (archivos de `target/` versionados) y los comandos `git restore target/` y `git clean -fd target/` |Aceptado |Eran archivos generados por Maven sin valor; la terminal confirma que después sí se pudo crear la rama |Flujo de git (no hay archivo) |
+|(Claude) Código de refracción sugerido completos: campos y bandera `exterior` en `Interseccion`; constructores nuevos en `Esfera` y `Cubo`; campos opcionales y validaciones en `LectorEscena`; cálculo de Snell, Fresnel (Schlick) y reflexión total interna en `Renderizador` |[Aceptado / Aceptado con cambios: describe cuáles] |Se mantuvieron los constructores anteriores para no romper las clases y pruebas existentes; [describe si cambiaste algo y por qué] |Interseccion.java, Esfera.java, Cubo.java, LectorEscena.java y Renderizador.java |
+|(Claude) Pruebas unitarias de refracción |[Aceptado / Aceptado con cambios] |Cubren: bandera `exterior`, índice 1.0, ~4% de reflejo por cara con índice 1.5, reflexión total interna y lectura/validación del JSON |RefraccionTest.java |
+|(Claude) Escena de ejemplo con vidrio (esfera de vidrio sobre un plano, con una esfera roja y una azul) |[Aceptado] |[Se renderizó y se revisó que se viera el horizonte invertido dentro del vidrio] |escenas/Json, escenas/ppm y escenas/Png |
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -126,6 +158,7 @@ Verificamos lo que incorporamos con pruebas unitarias, compilaciones, ejecutar e
 * Para el multimuestreo: comparamos los resultados del renderizado con distintas cantidades de muestras por pixel y ver como cambiaba la imagen, al igual que pruebas unitarias sobre el multimuestreo.
 * Para luces de área y sombras suaves: Se verificaron con pruebas unitarias como que los puntos generados estuvieran en el radio de la luz y pertenecieran al plano definido por su normal además de observar resultados con distintas luces de área y radios.
 * En general durante el proyecto usamos Maven para probar que los cambios no rompieran el programa, compilara y tampoco se rompiera el funcionamiento de otras clases y que ninguna de las pruebas fallara tras un cambio.
+* Para la refracción: [corrimos `mvn clean package` con los archivos nuevos: número de tests y resultado]. Antes de aplicar los cambios, la suite existente tenía 84 tests en verde. [Confirmamos que las pruebas anteriores de reflexión, esfera y cubo siguieron pasando, porque se conservaron los constructores originales.] Además renderizamos la escena de vidrio y revisamos la imagen: el horizonte aparece invertido dentro de la esfera, como en una lente real. [Contrastamos la fórmula de Snell con las notas / con lo que explica la IA: describe cómo].
 
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. *"Lo revisamos"* no es una verificación.
@@ -138,6 +171,8 @@ Verificamos lo que incorporamos con pruebas unitarias, compilaciones, ejecutar e
 
 Una limitación que pudimos observar es que las propuestas de código de la IA no siempre tomaban en cuenta decisiones anteriores en nuestro proyecto. Por ejemplo, al modificar el muestreo de las luces de área, algunas pruebas que sugería asumían que los puntos se distribuían sobre un plano específico pero como era necesario considerar la orientación del disco, esas pruebas no representaban correctamente el comportameinto esperado. También podía recomendar cambios como el modelo usado para las sombras suaves a uno aleatorio que no considerabamos el mejor al no ser determinista y complicando las pruebas, por lo que muchas veces podía intentar complicar algunas de las implementaciones a pesar de estar haciendo nostros un raytracer simple.
 
+**Sobre el aporte de refracción**: al principio Claude dio los cambios como fragmentos de código sueltos. No pudo ejecutar las pruebas de lectura de JSON (no tenía Gson en su entorno), por lo que esas solo se comprobaron al correrlas en nuestra computadora. Con el índice de refracción en 1.0 la aproximación de Schlick deja un reflejo mínimo en ángulos grandes, por eso una prueba tiene tolerancia de 1e-3 y no es exacta. Por último, las sombras siguen tratando el vidrio como opaco (`hayObstaculo` no sabe de transparencia); esa limitación quedó sin resolver y documentada en el README.
+
 > Concreta. No *"a veces se equivoca"*, sino *"propuso pruebas sólo para
 > m = 4 y nunca para órdenes impares, porque no conocía la definición del
 > laboratorio"*.
@@ -145,6 +180,8 @@ Una limitación que pudimos observar es que las propuestas de código de la IA n
 ### 5.2 ¿Qué harían distinto la próxima vez?
     
 Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimiento más profundo sobre el funcionamiento, la lógica y matemática detrás de lo que estamos creando para así poder hacer mejores preguntas y guiar a la IA de una mejor forma sober lo buscado, lo que queremos entender, más concretamente que queremos como explicación así usandola de mejor forma como una herramienta para poder aclarar conceptos, comparar alternativas, detectar posibles errores y poder hacer un mejor trabajo de verificar sus propuestas y tener una mayor seguridad en que sean correctas sus respuestas.
+
+**Sobre el aporte de refracción** Antes de pedir código, entender yo mismo la ley de Snell y por qué hay que guardar si el rayo entra o sale del objeto, para poder revisar la respuesta en vez de solo aplicarla; y mantener `target/` fuera del repositorio desde el inicio para no perder tiempo con git.
 
 ## Firma
 
@@ -154,4 +191,5 @@ Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimien
 | Nombre | Número de cuenta |
 |---|---|
 |Gabriel Lugo Rosete|323017523 |
-|Angel Aaron Lopez Cruz|426006422
+|Angel Aaron Lopez Cruz|426006422 |
+|Jaimez Martinez Oscar Adolfo|322156120 |
