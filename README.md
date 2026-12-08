@@ -21,6 +21,8 @@ Los archivos de entrada base se encuentran en `escenas/Json/`:
 
 ## Compilación y ejecución
 
+Para compilar y ejecutar el programa, asegúrate de ubicarte en el directorio raíz del proyecto (donde se encuentra el archivo `pom.xml`).
+
 ### Compilar
 ```bash
 mvn clean package

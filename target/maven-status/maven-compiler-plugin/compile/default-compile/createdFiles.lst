@@ -1,0 +1,17 @@
+mx\unam\ciencias\Cilindro.class
+mx\unam\ciencias\Esfera.class
+mx\unam\ciencias\LectorEscena.class
+mx\unam\ciencias\Luz.class
+mx\unam\ciencias\Triangulo.class
+mx\unam\ciencias\Rayo.class
+mx\unam\ciencias\Escena.class
+mx\unam\ciencias\Color.class
+mx\unam\ciencias\Renderizador.class
+mx\unam\ciencias\Plano.class
+mx\unam\ciencias\Camara.class
+mx\unam\ciencias\EscritorPPM.class
+mx\unam\ciencias\Vector3.class
+mx\unam\ciencias\Cubo.class
+mx\unam\ciencias\Figura.class
+mx\unam\ciencias\Interseccion.class
+mx\unam\ciencias\Main.class
