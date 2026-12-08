@@ -64,6 +64,7 @@ mvn test
 - `figuras.json`: plano, esfera, cubo, triángulo y cilindro
 - `reflexion.json` y `escena2reflexion.json`: superficies reflejantes
 - `escena_sombras_suaves.json` y `escena3sombras_suaves.json`: sombras suaves
+- `escena_vidrio.json` :escena que contiene refraccion de figuras.
 - `combinacion.json`: escena completa con todos los extras integrados
 
 ### 1. Multimuestreo
@@ -102,8 +103,21 @@ En cualquier objeto dentro de `"objetos"` del JSON se puede agregar el campo opc
   "reflexion": 0.8
 }
 ```
+### 4. Refraccion 
+En esferas y cubos dentro de `"objetos"` del JSON se pueden agregar los campos opcionales `"transparencia"` (entre `0.0` opaco por defecto y `1.0` totalmente transparente) e `"indice_refraccion"` (mayor o igual a `1.0`, por defecto `1.5`; por ejemplo `1.33` para agua y `1.5` para vidrio). La suma de `"reflexion"` y `"transparencia"` no debe ser mayor a `1.0`:
 
-### 4. Nuevas figuras geometricas
+```json
+{
+  "tipo": "esfera",
+  "centro": [0, 0, -3],
+  "radio": 1,
+  "color": [1, 1, 1],
+  "transparencia": 0.9,
+  "indice_refraccion": 1.5
+}
+```
+
+### 5. Nuevas figuras geometricas
 Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo` y `cilindro` en el arreglo `"objetos"` del JSON (todos aceptan tambien el campo `"reflexion"`):
 
 ```json
@@ -132,5 +146,5 @@ Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo
 }
 ```
 
-## Bibliografía
+## Bibliografia
 - Shirley, P., Black, T. D., & Hollasch, S. (2025). *Ray Tracing in One Weekend* (Version 4.0.2). Disponible en: https://raytracing.github.io/books/RayTracingInOneWeekend.html
