@@ -127,6 +127,19 @@ public class LectorEscena {
                 throw new IllegalArgumentException("La reflexion de un objeto debe estar entre 0 y 1.");
             }
 
+            // Campos opcionales de refraccion (vidrio, agua): transparencia e indice de refraccion
+            double transparencia = numeroOpcional(datosObjeto, "transparencia", 0.0);
+            double indiceRefraccion = numeroOpcional(datosObjeto, "indice_refraccion", 1.5);
+            if (transparencia < 0 || transparencia > 1) {
+                throw new IllegalArgumentException("La transparencia de un objeto debe estar entre 0 y 1.");
+            }
+            if (indiceRefraccion < 1) {
+                throw new IllegalArgumentException("El indice de refraccion debe ser al menos 1.");
+            }
+            if (reflexion + transparencia > 1) {
+                throw new IllegalArgumentException("La reflexion y la transparencia no pueden sumar mas de 1.");
+            }
+
             switch (tipo) {
                 case "esfera": {
                     Vector3 centro = vector(datosObjeto, "centro");
@@ -134,7 +147,7 @@ public class LectorEscena {
                     if (radio <= 0) {
                         throw new IllegalArgumentException("El radio de una esfera debe ser positivo.");
                     }
-                    figuras.add(new Esfera(centro, radio, color, reflexion));
+                    figuras.add(new Esfera(centro, radio, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 case "plano": {
@@ -152,7 +165,7 @@ public class LectorEscena {
                     if (longitudLado <= 0) {
                         throw new IllegalArgumentException("La longitud del lado de un cubo debe ser positiva.");
                     }
-                    figuras.add(new Cubo(centro, longitudLado, color, reflexion));
+                    figuras.add(new Cubo(centro, longitudLado, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 case "triangulo": {
