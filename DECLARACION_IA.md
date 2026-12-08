@@ -191,4 +191,5 @@ Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimien
 | Nombre | Número de cuenta |
 |---|---|
 |Gabriel Lugo Rosete|323017523 |
-|Angel Aaron Lopez Cruz|426006422 | |Jaimez Martinez Oscar Adolfo| 322156120|
+|Angel Aaron Lopez Cruz|426006422 |
+|Jaimez Martinez Oscar Adolfo|322156120 |
