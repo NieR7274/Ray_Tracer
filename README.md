@@ -18,6 +18,8 @@ Proyecto final para la materia **Modelado y Programación** — Facultad de Cien
 
 ## Compilación y ejecución
 
+Para compilar y ejecutar el programa, asegúrate de ubicarte en el directorio raíz del proyecto (donde se encuentra el archivo `pom.xml`).
+
 ### Compilar
 ```bash
 mvn clean package
