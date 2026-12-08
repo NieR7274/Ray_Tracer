@@ -103,8 +103,8 @@ En cualquier objeto dentro de `"objetos"` del JSON se puede agregar el campo opc
   "reflexion": 0.8
 }
 ```
-### 4. Refraccion 
-En esferas y cubos dentro de `"objetos"` del JSON se pueden agregar los campos opcionales `"transparencia"` (entre `0.0` opaco por defecto y `1.0` totalmente transparente) e `"indice_refraccion"` (mayor o igual a `1.0`, por defecto `1.5`; por ejemplo `1.33` para agua y `1.5` para vidrio). La suma de `"reflexion"` y `"transparencia"` no debe ser mayor a `1.0`:
+### 4. Refraccion (vidrio, agua)
+En esferas, cubos, triangulos y cilindros dentro de `"objetos"` del JSON se pueden agregar los campos opcionales `"transparencia"`  e `"indice_refraccion"` . 
 
 ```json
 {
@@ -118,7 +118,7 @@ En esferas y cubos dentro de `"objetos"` del JSON se pueden agregar los campos o
 ```
 
 ### 5. Nuevas figuras geometricas
-Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo` y `cilindro` en el arreglo `"objetos"` del JSON (todos aceptan tambien el campo `"reflexion"`):
+Ademas de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangulo` y `cilindro` en el arreglo `"objetos"` del JSON (todos aceptan tambien los campos opcionales `"reflexion"`, `"transparencia"` e `"indice_refraccion"`):
 
 ```json
 {

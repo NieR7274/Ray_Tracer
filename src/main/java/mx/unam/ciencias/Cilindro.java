@@ -13,8 +13,11 @@ public class Cilindro implements Figura {
     private final double altura;
     private final Vector3 color;
     private final double reflexion;
+    private final double transparencia;
+    private final double indiceRefraccion;  
 
-    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color, double reflexion) {
+    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color, double reflexion,
+                    double transparencia, double indiceRefraccion) {
         if (radio <= 0) {
             throw new IllegalArgumentException("El radio del cilindro debe ser mayor a cero");
         }
@@ -26,6 +29,12 @@ public class Cilindro implements Figura {
         this.altura = altura;
         this.color = color;
         this.reflexion = reflexion;
+        this.transparencia = transparencia;
+        this.indiceRefraccion = indiceRefraccion;
+    }
+    // con reflexion pero sin transparencia
+    public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color, double reflexion) {
+        this(centroBase, radio, altura, color, reflexion, 0.0, 1.0);
     }
 
     public Cilindro(Vector3 centroBase, double radio, double altura, Vector3 color) {
@@ -37,6 +46,7 @@ public class Cilindro implements Figura {
         double distanciaMasCercana = distanciaMaxima;
         Vector3 normalMasCercana = null;
         boolean huboImpacto = false;
+        boolean exterior = true;
 
         // Movemos el origen del rayo tomando el centro de la base como referencia
         double origenX = rayo.origen().x() - centroBase.x();
@@ -79,8 +89,10 @@ public class Cilindro implements Figura {
                         );
                         if (Vector3.productoPunto(rayo.direccion(), normalPared) > 0) {
                             normalMasCercana = normalPared.negar();
+                            exterior = false;
                         } else {
                             normalMasCercana = normalPared;
+                            exterior = true;
                         }
                     }
                 }
@@ -101,8 +113,10 @@ public class Cilindro implements Figura {
                         );
                         if (Vector3.productoPunto(rayo.direccion(), normalPared) > 0) {
                             normalMasCercana = normalPared.negar();
+                            exterior = false;
                         } else {
                             normalMasCercana = normalPared;
+                            exterior = true;
                         }
                     }
                 }
@@ -126,8 +140,10 @@ public class Cilindro implements Figura {
                     Vector3 normalInferior = new Vector3(0.0, -1.0, 0.0);
                     if (Vector3.productoPunto(rayo.direccion(), normalInferior) > 0) {
                         normalMasCercana = normalInferior.negar();
+                        exterior = false;
                     } else {
                         normalMasCercana = normalInferior;
+                        exterior = true;
                     }
                 }
             }
@@ -147,8 +163,10 @@ public class Cilindro implements Figura {
                     Vector3 normalSuperior = new Vector3(0.0, 1.0, 0.0);
                     if (Vector3.productoPunto(rayo.direccion(), normalSuperior) > 0) {
                         normalMasCercana = normalSuperior.negar();
+                        exterior = false;
                     } else {
                         normalMasCercana = normalSuperior;
+                        exterior = true;
                     }
                 }
             }
@@ -159,6 +177,7 @@ public class Cilindro implements Figura {
         }
 
         Vector3 puntoInterseccion = rayo.en(distanciaMasCercana);
-        return Optional.of(new Interseccion(puntoInterseccion, normalMasCercana, distanciaMasCercana, color, reflexion));
+        return Optional.of(new Interseccion(puntoInterseccion, normalMasCercana, distanciaMasCercana, color, reflexion, 
+                transparencia, indiceRefraccion, exterior));
     }
 }

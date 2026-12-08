@@ -16,13 +16,18 @@ public class Triangulo implements Figura {
     private final Vector3 normal;
     private final Vector3 color;
     private final double reflexion;
+    private final double transparencia;
+    private final double indiceRefraccion;
 
-    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color, double reflexion) {
+    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color, double reflexion,
+                     double transparencia, double indiceRefraccion) {
         this.verticeA = verticeA;
         this.verticeB = verticeB;
         this.verticeC = verticeC;
         this.color = color;
         this.reflexion = reflexion;
+        this.transparencia = transparencia;
+        this.indiceRefraccion = indiceRefraccion;
 
         // Trazamos dos lados del triangulo partiendo desde la esquina A hacia B y hacia C
         Vector3 aristaUno = Vector3.restar(verticeB, verticeA);
@@ -38,6 +43,11 @@ public class Triangulo implements Figura {
 
         // Guardamos esa direccion ajustada a longitud uno para usarla despues al iluminar
         this.normal = Vector3.vectorUnitario(productoVectorial);
+    }
+
+     // reflexion pero sin transparencia
+    public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color, double reflexion) {
+        this(verticeA, verticeB, verticeC, color, reflexion, 0.0, 1.0);
     }
 
     public Triangulo(Vector3 verticeA, Vector3 verticeB, Vector3 verticeC, Vector3 color) {
@@ -92,8 +102,10 @@ public class Triangulo implements Figura {
 
         // Si el rayo golpeo el triangulo por la parte de atras, volteamos la flecha de direccion
         // para que siempre apunte hacia donde viene la luz o la camara
-        Vector3 normalFinal = (Vector3.productoPunto(rayo.direccion(), normal) > 0) ? normal.negar() : normal;
+        boolean exterior = Vector3.productoPunto(rayo.direccion(), normal) <= 0;
+        Vector3 normalFinal = exterior ? normal : normal.negar();
 
-        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion));
+        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion, 
+                transparencia, indiceRefraccion, exterior));
     }
 }
