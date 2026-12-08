@@ -172,7 +172,7 @@ public class LectorEscena {
                     Vector3 verticeA = vector(datosObjeto, "vertice_a");
                     Vector3 verticeB = vector(datosObjeto, "vertice_b");
                     Vector3 verticeC = vector(datosObjeto, "vertice_c");
-                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color, reflexion));
+                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 case "cilindro": {
@@ -185,7 +185,7 @@ public class LectorEscena {
                     if (altura <= 0) {
                         throw new IllegalArgumentException("La altura de un cilindro debe ser positiva.");
                     }
-                    figuras.add(new Cilindro(centroBase, radio, altura, color, reflexion));
+                    figuras.add(new Cilindro(centroBase, radio, altura, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 default:
