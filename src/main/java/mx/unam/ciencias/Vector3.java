@@ -1,56 +1,44 @@
 package mx.unam.ciencias;
 
 public class Vector3 {
-    public double[] componentes;
+    
+    private final double x;
+    private final double y;
+    private final double z;
 
     // Constructores
     public Vector3() {
-        this.componentes = new double[]{0.0, 0.0, 0.0};
+        this(0.0, 0.0, 0.0);
     }
 
     public Vector3(double x, double y, double z) {
-        this.componentes = new double[]{x, y, z};
+        this.x = x;
+        this.y = y;
+        this.z = z;
     }
 
     // Getters de coordenadas
-    public double x() { return componentes[0]; }
-    public double y() { return componentes[1]; }
-    public double z() { return componentes[2]; }
+    public double x() { return x; }
+    public double y() { return y; }
+    public double z() { return z; }
 
-    // Acceso por indice
+    // Acceso por indice a componente
     public double obtener(int indice) {
-        return componentes[indice];
-    }
-
-    public void asignar(int indice, double valor) {
-        componentes[indice] = valor;
+        switch (indice) {
+          case 0:
+            return x;
+          case 1:
+            return y;
+          case 2:
+            return z;
+          default:
+            throw new IndexOutOfBoundsException("El indice debe ser 0,1 o 2.");
+        }
     }
 
     // Negacion unaria (invierte el sentido del vector)
     public Vector3 negar() {
-        return new Vector3(-componentes[0], -componentes[1], -componentes[2]);
-    }
-
-    // Operaciones  sobre el mismo vector (equivalentes a +=, *=, /=)
-    public Vector3 sumarAsignar(Vector3 otroVector) {
-        componentes[0] += otroVector.componentes[0];
-        componentes[1] += otroVector.componentes[1];
-        componentes[2] += otroVector.componentes[2];
-        return this;
-    }
-
-    public Vector3 multiplicarAsignar(double escalar) {
-        componentes[0] *= escalar;
-        componentes[1] *= escalar;
-        componentes[2] *= escalar;
-        return this;
-    }
-
-    public Vector3 dividirAsignar(double escalar) {
-        if (escalar == 0.0) {
-            throw new IllegalArgumentException("No se puede dividir un vector entre cero.");
-        }
-        return this.multiplicarAsignar(1.0 / escalar);
+        return new Vector3(-x, -y, -z);
     }
 
     // Magnitud del vector (raiz de la suma de los cuadrados de sus componentes)
@@ -59,50 +47,48 @@ public class Vector3 {
     }
 
     public double magnitudAlCuadrado() {
-        return componentes[0] * componentes[0]
-             + componentes[1] * componentes[1]
-             + componentes[2] * componentes[2];
+        return x * x + y * y + z * z;
     }
 
     // Representacion en texto de las coordenadas (x y z)
     @Override
     public String toString() {
-        return componentes[0] + " " + componentes[1] + " " + componentes[2];
+        return x + " " + y + " " + z;
     }
 
-    // Suma de vectores
+    // Suma de 2 vectores
     public static Vector3 sumar(Vector3 vectorA, Vector3 vectorB) {
         return new Vector3(
-            vectorA.componentes[0] + vectorB.componentes[0],
-            vectorA.componentes[1] + vectorB.componentes[1],
-            vectorA.componentes[2] + vectorB.componentes[2]
+            vectorA.x + vectorB.x,
+            vectorA.y + vectorB.y,
+            vectorA.z + vectorB.z
         );
     }
 
-    // Resta de vectores
+    // Resta de 2 vectores
     public static Vector3 restar(Vector3 vectorA, Vector3 vectorB) {
         return new Vector3(
-            vectorA.componentes[0] - vectorB.componentes[0],
-            vectorA.componentes[1] - vectorB.componentes[1],
-            vectorA.componentes[2] - vectorB.componentes[2]
+            vectorA.x - vectorB.x,
+            vectorA.y - vectorB.y,
+            vectorA.z - vectorB.z
         );
     }
 
-    // Multiplicacion componente a componente (producto de Hadamard, creo ...)
+    // Multiplicacion 2 vectores componente a componente (producto de Hadamard, creo ...)
     public static Vector3 multiplicar(Vector3 vectorA, Vector3 vectorB) {
         return new Vector3(
-            vectorA.componentes[0] * vectorB.componentes[0],
-            vectorA.componentes[1] * vectorB.componentes[1],
-            vectorA.componentes[2] * vectorB.componentes[2]
+            vectorA.x * vectorB.x,
+            vectorA.y * vectorB.y,
+            vectorA.z * vectorB.z
         );
     }
 
     // Multiplicacion por un escalar
     public static Vector3 multiplicar(double escalar, Vector3 vector) {
         return new Vector3(
-            escalar * vector.componentes[0],
-            escalar * vector.componentes[1],
-            escalar * vector.componentes[2]
+            escalar * vector.x,
+            escalar * vector.y,
+            escalar * vector.z
         );
     }
 
@@ -120,22 +106,26 @@ public class Vector3 {
 
     // Producto punto (escalar): mide que tanto apuntan dos vectores en la misma direccion, creo... 
     public static double productoPunto(Vector3 vectorA, Vector3 vectorB) {
-        return vectorA.componentes[0] * vectorB.componentes[0]
-             + vectorA.componentes[1] * vectorB.componentes[1]
-             + vectorA.componentes[2] * vectorB.componentes[2];
+        return vectorA.x * vectorB.x
+             + vectorA.y * vectorB.y
+             + vectorA.z * vectorB.z;
     }
 
     // Producto cruz (vectorial): devuelve un vector perpendicular a ambos
     public static Vector3 productoCruz(Vector3 vectorA, Vector3 vectorB) {
         return new Vector3(
-            vectorA.componentes[1] * vectorB.componentes[2] - vectorA.componentes[2] * vectorB.componentes[1],
-            vectorA.componentes[2] * vectorB.componentes[0] - vectorA.componentes[0] * vectorB.componentes[2],
-            vectorA.componentes[0] * vectorB.componentes[1] - vectorA.componentes[1] * vectorB.componentes[0]
+            vectorA.y * vectorB.z - vectorA.z * vectorB.y,
+            vectorA.z * vectorB.x - vectorA.x * vectorB.z,
+            vectorA.x * vectorB.y - vectorA.y * vectorB.x
         );
     }
 
     // Normaliza el vector para que tenga magnitud 1 conservando su direccion
     public static Vector3 vectorUnitario(Vector3 vector) {
+        
+        if (vector.magnitud() == 0.0) {
+        throw new IllegalArgumentException("No se puede normalizar un vector de magnitud cero.");
+        }
         return dividir(vector, vector.magnitud());
     }
 }

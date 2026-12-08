@@ -1,0 +1,340 @@
+{
+  "imagen": {
+    "ancho": 1280,
+    "alto": 720
+  },
+  "camara": {
+    "posicion": [0, 2.4, 7.5],
+    "mira_a": [0, 1.1, -6.0],
+    "fov": 62
+  },
+  "fondo": [0.11, 0.02, 0.24],
+  "luz_ambiental": 0.16,
+  "luces": [
+    {
+      "posicion": [-6, 8, 3],
+      "intensidad": 0.95,
+      "radio": 1.2
+    },
+    {
+      "posicion": [6, 4, 4],
+      "intensidad": 0.50,
+      "radio": 0.6
+    }
+  ],
+  "objetos": [
+    {
+      "tipo": "plano",
+      "punto": [0, -1, 0],
+      "normal": [0, 1, 0],
+      "color": [0.18, 0.04, 0.35],
+      "reflexion": 0.30
+    },
+
+    {
+      "tipo": "esfera",
+      "centro": [0, 4.5, -18.0],
+      "radio": 4.4,
+      "color": [1.0, 0.42, 0.08]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0, 1.4, -13.8],
+      "longitud_lado": 0.35,
+      "color": [0.11, 0.02, 0.24]
+    },
+
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-12.0, -1.0, -13.0],
+      "vertice_b": [-6.5, -1.0, -13.0],
+      "vertice_c": [-9.2, 3.6, -13.5],
+      "color": [0.45, 0.10, 0.85]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-6.5, -1.0, -13.0],
+      "vertice_b": [-4.5, -1.0, -14.2],
+      "vertice_c": [-9.2, 3.6, -13.5],
+      "color": [0.25, 0.05, 0.55]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-7.5, -1.0, -12.5],
+      "vertice_b": [-2.8, -1.0, -12.5],
+      "vertice_c": [-5.0, 2.9, -13.0],
+      "color": [0.78, 0.14, 0.72]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-2.8, -1.0, -12.5],
+      "vertice_b": [-1.2, -1.0, -13.8],
+      "vertice_c": [-5.0, 2.9, -13.0],
+      "color": [0.35, 0.06, 0.52]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [2.8, -1.0, -12.5],
+      "vertice_b": [7.5, -1.0, -12.5],
+      "vertice_c": [5.0, 2.9, -13.0],
+      "color": [0.78, 0.14, 0.72]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [1.2, -1.0, -13.8],
+      "vertice_b": [2.8, -1.0, -12.5],
+      "vertice_c": [5.0, 2.9, -13.0],
+      "color": [0.35, 0.06, 0.52]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [6.5, -1.0, -13.0],
+      "vertice_b": [12.0, -1.0, -13.0],
+      "vertice_c": [9.2, 3.6, -13.5],
+      "color": [0.45, 0.10, 0.85]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [4.5, -1.0, -14.2],
+      "vertice_b": [6.5, -1.0, -13.0],
+      "vertice_c": [9.2, 3.6, -13.5],
+      "color": [0.25, 0.05, 0.55]
+    },
+
+    {
+      "tipo": "cubo",
+      "centro": [-1.6, -0.82, 3.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [1.6, -0.82, 3.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-1.6, -0.82, 1.0],
+      "longitud_lado": 0.36,
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
+    },
+    {
+      "tipo": "cubo",
+      "centro": [1.6, -0.82, 1.0],
+      "longitud_lado": 0.36,
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-1.6, -0.82, -1.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [1.6, -0.82, -1.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-1.6, -0.82, -3.0],
+      "longitud_lado": 0.36,
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
+    },
+    {
+      "tipo": "cubo",
+      "centro": [1.6, -0.82, -3.0],
+      "longitud_lado": 0.36,
+      "color": [0.05, 0.95, 0.95],
+      "transparencia": 0.75,
+      "indice_refraccion": 1.33
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-1.6, -0.82, -5.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [1.6, -0.82, -5.0],
+      "longitud_lado": 0.36,
+      "color": [0.98, 0.18, 0.72]
+    },
+
+    {
+      "tipo": "cilindro",
+      "centroBase": [-1.45, -1.0, -6.5],
+      "radio": 0.26,
+      "altura": 3.2,
+      "color": [0.94, 0.94, 1.0]
+    },
+    {
+      "tipo": "cilindro",
+      "centroBase": [1.45, -1.0, -6.5],
+      "radio": 0.26,
+      "altura": 3.2,
+      "color": [0.94, 0.94, 1.0]
+    },
+    {
+      "tipo": "cilindro",
+      "centroBase": [-1.45, -1.0, -8.3],
+      "radio": 0.26,
+      "altura": 3.2,
+      "color": [0.94, 0.94, 1.0]
+    },
+    {
+      "tipo": "cilindro",
+      "centroBase": [1.45, -1.0, -8.3],
+      "radio": 0.26,
+      "altura": 3.2,
+      "color": [0.94, 0.94, 1.0]
+    },
+
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-1.85, 2.2, -6.2],
+      "vertice_b": [1.85, 2.2, -6.2],
+      "vertice_c": [0.0, 3.45, -7.4],
+      "color": [0.96, 0.96, 1.0]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [1.85, 2.2, -6.2],
+      "vertice_b": [1.85, 2.2, -8.6],
+      "vertice_c": [0.0, 3.45, -7.4],
+      "color": [0.85, 0.85, 0.96]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [1.85, 2.2, -8.6],
+      "vertice_b": [-1.85, 2.2, -8.6],
+      "vertice_c": [0.0, 3.45, -7.4],
+      "color": [0.96, 0.96, 1.0]
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-1.85, 2.2, -8.6],
+      "vertice_b": [-1.85, 2.2, -6.2],
+      "vertice_c": [0.0, 3.45, -7.4],
+      "color": [0.85, 0.85, 0.96]
+    },
+
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-0.85, 0.45, -7.4],
+      "vertice_b": [0.0, 0.45, -6.55],
+      "vertice_c": [0.0, 1.55, -7.4],
+      "color": [1.0, 0.85, 0.15],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.0, 0.45, -6.55],
+      "vertice_b": [0.85, 0.45, -7.4],
+      "vertice_c": [0.0, 1.55, -7.4],
+      "color": [1.0, 0.85, 0.15],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.85, 0.45, -7.4],
+      "vertice_b": [0.0, 0.45, -8.25],
+      "vertice_c": [0.0, 1.55, -7.4],
+      "color": [1.0, 0.85, 0.15],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.0, 0.45, -8.25],
+      "vertice_b": [-0.85, 0.45, -7.4],
+      "vertice_c": [0.0, 1.55, -7.4],
+      "color": [1.0, 0.85, 0.15],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [-0.85, 0.45, -7.4],
+      "vertice_b": [0.0, 0.45, -6.55],
+      "vertice_c": [0.0, -0.65, -7.4],
+      "color": [1.0, 0.22, 0.78],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.0, 0.45, -6.55],
+      "vertice_b": [0.85, 0.45, -7.4],
+      "vertice_c": [0.0, -0.65, -7.4],
+      "color": [1.0, 0.22, 0.78],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.85, 0.45, -7.4],
+      "vertice_b": [0.0, 0.45, -8.25],
+      "vertice_c": [0.0, -0.65, -7.4],
+      "color": [1.0, 0.22, 0.78],
+      "reflexion": 0.70
+    },
+    {
+      "tipo": "triangulo",
+      "vertice_a": [0.0, 0.45, -8.25],
+      "vertice_b": [-0.85, 0.45, -7.4],
+      "vertice_c": [0.0, -0.65, -7.4],
+      "color": [1.0, 0.22, 0.78],
+      "reflexion": 0.70
+    },
+
+    {
+      "tipo": "cilindro",
+      "centroBase": [-3.4, -1.0, -2.0],
+      "radio": 0.32,
+      "altura": 2.4,
+      "color": [0.92, 0.92, 0.98]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-3.9, -0.78, -3.5],
+      "longitud_lado": 0.44,
+      "color": [0.92, 0.92, 0.98]
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-3.4, 1.85, -2.0],
+      "radio": 0.45,
+      "color": [0.98, 0.85, 0.95],
+      "transparencia": 0.90,
+      "indice_refraccion": 1.5
+    },
+
+    {
+      "tipo": "cilindro",
+      "centroBase": [3.4, -1.0, -2.0],
+      "radio": 0.32,
+      "altura": 2.4,
+      "color": [0.92, 0.92, 0.98]
+    },
+    {
+      "tipo": "cubo",
+      "centro": [3.9, -0.78, -3.5],
+      "longitud_lado": 0.44,
+      "color": [0.92, 0.92, 0.98]
+    },
+    {
+      "tipo": "esfera",
+      "centro": [3.4, 1.85, -2.0],
+      "radio": 0.45,
+      "color": [0.85, 0.98, 1.0],
+      "transparencia": 0.90,
+      "indice_refraccion": 1.5
+    }
+  ]
+}
