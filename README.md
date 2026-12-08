@@ -105,6 +105,11 @@ En cualquier objeto dentro de `"objetos"` del JSON se puede agregar el campo opc
   "reflexion": 0.8
 }
 ```
+Para generar la imagen con una escena que usa reflexión:
+
+```bash
+java -jar target/raytracer.jar escenas/Json/reflexion.json escenas/ppm/reflexion.ppm --trabajadores 4
+```
 
 ### 4. Refracción (vidrio, agua)
 En las figuras dentro de `"objetos"` del JSON se pueden agregar dos campos opcionales al final del objeto:
@@ -144,7 +149,7 @@ Además de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangul
   "color": [0.2, 0.2, 0.9],
   "reflexion": 0.9
 },
-{
+{ 
   "tipo": "triangulo",
   "vertice_a": [1, 1, -3],
   "vertice_b": [2, 0, -3],
@@ -160,6 +165,23 @@ Además de `esfera` y `plano`, se pueden agregar opcionalmente `cubo`, `triangul
   "color": [0.2, 0.8, 0.4],
   "reflexion": 0.3
 }
+```
+Para generar la imagen con una escena que incluye todas las figuras:
+
+```bash
+java -jar target/raytracer.jar escenas/Json/figuras.json escenas/ppm/figuras.ppm --trabajadores 4
+```
+## Todo junto
+Para generar la escena con todos los extras integrados:
+
+```bash
+java -jar target/raytracer.jar escenas/Json/combinacion.json escenas/ppm/combinacion.ppm --trabajadores 4 --muestras 4 --muestras-luz 16
+```
+
+Para convertir un `.ppm` a `.png` (ImageMagick):
+
+```bash
+magick escenas/ppm/escena1.ppm escenas/Png/escena1.png
 ```
 
 ## Bibliografía
