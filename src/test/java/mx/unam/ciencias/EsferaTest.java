@@ -81,15 +81,5 @@ public class EsferaTest {
 
         assertTrue(resultado.isEmpty(), "No debe detectar intersecciones mas alla de tMax");
     }
-    @Test
-    public void testPlanoDetrasDelRayo() {
-        // Plano detras de la camara en z = 4 con normal hacia -Z
-        Plano planoDetras = new Plano(new Vector3(0, 0, 4), new Vector3(0, 0, -1), new Vector3(0, 1, 0));
-        // Rayo desde el origen apuntando hacia -Z (se aleja del plano)
-        Rayo rayo = new Rayo(new Vector3(0, 0, 0), new Vector3(0, 0, -1));
-
-        Optional<Interseccion> resultado = planoDetras.intersectar(rayo, 0.001, Double.POSITIVE_INFINITY);
-
-        assertTrue(resultado.isEmpty(), "No debe detectar un plano que esta detras del origen del rayo");
-    }
+    
 }

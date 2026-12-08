@@ -11,6 +11,7 @@ import java.util.concurrent.Future;
 
 public class Renderizador {
 
+    private static final int MUESTRAS_LUZ_PREDETERMINADAS = 1;   
     private static final double EPS = 1e-6;
 
     // Maximo de rebotes de un rayo reflejado (evita recursion infinita entre espejos)
@@ -18,11 +19,13 @@ public class Renderizador {
 
     // Color de un rayo: fondo si no toca nada, iluminacion de Lambert si toca algo,
     // mezclado con el color reflejado si la superficie refleja
+    //Calcula el color de un rayo utilizando las muestras de luz predeterminadas.
     public static Vector3 colorDeRayo(Escena escena, Rayo rayo) {
-        return colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA);
+        return colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA, MUESTRAS_LUZ_PREDETERMINADAS);
     }
-
-    private static Vector3 colorDeRayo(Escena escena, Rayo rayo, int rebotesRestantes) {
+    
+    // Calcula el color de un rayo con una cantidad determinada de muestras de luz
+    private static Vector3 colorDeRayo(Escena escena, Rayo rayo, int rebotesRestantes, int muestrasLuz) {
         Optional<Interseccion> choque = escena.masCercana(rayo, EPS, Double.POSITIVE_INFINITY);
         if (choque.isEmpty()) {
             return escena.fondo();
@@ -30,42 +33,116 @@ public class Renderizador {
 
         Interseccion h = choque.get();
         double luzTotal = escena.luzAmbiental();
-
+        
         for (Luz luz : escena.luces()) {
-            // direccion del punto hacia la luz (sin normalizar: t = 1 es la luz)
-            Vector3 haciaLuz = Vector3.restar(luz.posicion(), h.punto());
-
-            // rayo de sombra: si algo esta entre el punto y la luz, no aporta
-            if (escena.hayObstaculo(new Rayo(h.punto(), haciaLuz), EPS, 1.0)) {
-                continue;
-            }
-
-            double coseno = Math.max(0.0,
-                    Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
-            luzTotal += luz.intensidad() * coseno;
+            luzTotal += contribucionDeLuz(escena, h, luz, muestrasLuz);
         }
 
         Vector3 colorLocal = limitar(Vector3.multiplicar(luzTotal, h.color()));
 
-        // Superficie mate o sin rebotes disponibles: solo el color local
-        double k = h.reflexion();
-        if (k <= 0.0 || rebotesRestantes <= 0) {
+        // Superficie mate y opaca, o sin rebotes disponibles: solo el color local
+        double kr = h.reflexion();
+        double kt = h.transparencia();
+        if ((kr <= 0.0 && kt <= 0.0) || rebotesRestantes <= 0) {
             return colorLocal;
         }
 
-        // Direccion reflejada: R = D - 2 (D.N) N
         Vector3 d = rayo.direccion();
-        Vector3 n = h.normal();
+        Vector3 n = h.normal();   // ya apunta contra el rayo
+
+        // Direccion reflejada: R = D - 2 (D.N) N
         Vector3 reflejada = Vector3.restar(d,
                 Vector3.multiplicar(2.0 * Vector3.productoPunto(d, n), n));
 
         Vector3 colorReflejado = colorDeRayo(escena, new Rayo(h.punto(), reflejada),
-                rebotesRestantes - 1);
+                rebotesRestantes - 1, muestrasLuz);
 
-        // Mezcla: (1 - k) * color local + k * color reflejado
+        // Cuanto del color final viene del reflejo y cuanto de la refraccion
+        double pesoReflejo = kr;
+        double pesoRefraccion = 0.0;
+        Vector3 colorRefractado = new Vector3(0, 0, 0);
+
+        if (kt > 0.0) {
+            double indice = h.indiceRefraccion();
+
+            // Ley de Snell: eta = n1 / n2 (entrando: aire -> material; saliendo: material -> aire)
+            double eta = h.exterior() ? 1.0 / indice : indice;
+            double cosI = -Vector3.productoPunto(d, n);
+            double sin2T = eta * eta * (1.0 - cosI * cosI);
+
+            if (sin2T > 1.0) {
+                // Reflexion total interna: no existe rayo refractado, todo se refleja
+                pesoReflejo += kt;
+            } else {
+                double cosT = Math.sqrt(1.0 - sin2T);
+
+                // Direccion refractada: T = eta D + (eta cosI - cosT) N
+                Vector3 refractada = Vector3.vectorUnitario(Vector3.sumar(
+                        Vector3.multiplicar(eta, d),
+                        Vector3.multiplicar(eta * cosI - cosT, n)));
+
+                colorRefractado = colorDeRayo(escena, new Rayo(h.punto(), refractada),
+                        rebotesRestantes - 1, muestrasLuz);
+
+                // Fresnel (aproximacion de Schlick): a mayor angulo, mas reflejo
+                double r0 = (1.0 - indice) / (1.0 + indice);
+                r0 = r0 * r0;
+                double cosSchlick = h.exterior() ? cosI : cosT;
+                double fresnel = r0 + (1.0 - r0) * Math.pow(1.0 - cosSchlick, 5);
+
+                pesoReflejo += kt * fresnel;
+                pesoRefraccion = kt * (1.0 - fresnel);
+            }
+        }
+
+        // Mezcla: color local + reflejo + refraccion (los tres pesos suman 1)
+        double pesoLocal = 1.0 - kr - kt;
+
         return limitar(Vector3.sumar(
-                Vector3.multiplicar(1.0 - k, colorLocal),
-                Vector3.multiplicar(k, colorReflejado)));
+                Vector3.sumar(
+                        Vector3.multiplicar(pesoLocal, colorLocal),
+                        Vector3.multiplicar(pesoReflejo, colorReflejado)),
+                Vector3.multiplicar(pesoRefraccion, colorRefractado)));
+    }
+    
+     // Calcula la contribucion de una luz en un punto de interseccio usando el número de muestras de luz predeterminadas
+    static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz){
+        
+        return contribucionDeLuz(escena, h, luz, MUESTRAS_LUZ_PREDETERMINADAS);
+    }
+    
+    // Calcula la contribucion de una luz en un punto de interseccio usando la cantidad indicada de muestras de luz.
+    static double contribucionDeLuz(Escena escena, Interseccion h, Luz luz, int muestrasLuz){
+    
+        // Obtenemos los puntos de muestreo de la luz.
+        List<Vector3> puntos = luz.puntosDeMuestreo(muestrasLuz);
+        
+        double contribucionTotal = 0.0;
+        
+        //Checamos la contribucion de cada punto.
+        for (Vector3 puntoLuz : puntos) {
+        
+            // direccion desde la superficie hasta el punto de luz
+            Vector3 haciaLuz = Vector3.restar(puntoLuz, h.punto());
+            
+            // Calculamos el coseno entre la normal y la direccion
+            double coseno = Math.max(0.0, Vector3.productoPunto(h.normal(), Vector3.vectorUnitario(haciaLuz)));
+            
+            // Si la superficie no esta orientada hacia la luz ese punto no contribuye a la iluminacion
+            if (coseno == 0.0) {
+                continue;
+            }
+            
+            // Checamos si existe algun obstaculo entre la superficie y el punto de luz
+            Rayo rayoSombra = new Rayo(h.punto(), haciaLuz);
+            
+            if(!escena.hayObstaculo(rayoSombra, EPS, 1.0)) {
+                contribucionTotal += luz.intensidad() * coseno;
+            }
+        }
+        
+        // Promediamos la contribucion de todos los puntos
+        return contribucionTotal / puntos.size();
     }
 
     /**
@@ -77,19 +154,28 @@ public class Renderizador {
     public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto) {
         return renderizarSecuencial(escena, camara, ancho, alto, 1);
     }
-
+    
     /*
      * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
-     * indicada para cada pixel
+     * indicada para cada pixel y el número predeterminado de muestras de luz.
      */
     public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras) {
+    
+        return renderizarSecuencial(escena, camara, ancho, alto, muestras, MUESTRAS_LUZ_PREDETERMINADAS);
+     }
+     /*
+     * Renderiza la imagen secuencialmente utilizando la cantidad de muesras
+     * indicada para cada pixel y el número indicado de muestras de luz.
+     */
+    public static Vector3[] renderizarSecuencial(Escena escena, Camara camara, int ancho, int alto, int muestras, int muestrasLuz) {
 
         validarParametros(ancho, alto, muestras);
+        validarMuestrasLuz(muestrasLuz);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
 
         for (int j = 0; j < alto; j++) {
-            calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
+            calcularRenglon(escena, camara, pixeles, ancho, j, muestras, muestrasLuz);
         }
 
         return pixeles;
@@ -102,34 +188,35 @@ public class Renderizador {
      *
      * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
      */
-    public static Vector3[] renderizar(Escena escena, Camara camara,
-                                       int ancho, int alto, int trabajadores)
-            throws InterruptedException {
-        if (trabajadores <= 0) {
-            throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
-        }
-        if (ancho <= 0 || alto <= 0) {
-            throw new IllegalArgumentException("El ancho y el alto deben ser positivos.");
-        }
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores) throws InterruptedException {
 
-        return renderizar(escena, camara, ancho, alto, trabajadores, 1);
+        return renderizar(escena, camara, ancho, alto, trabajadores, 1, MUESTRAS_LUZ_PREDETERMINADAS);
     }
 
     /**
-     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel.
+     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel. Utiliza la cantidad predeterminada de muestras de luz.
      * Cada trabajador calcula un grupo distinto de renglones.
      *
      * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
      */
-    public static Vector3[] renderizar(Escena escena, Camara camara,
-                                       int ancho, int alto, int trabajadores, int muestras)
-            throws InterruptedException {
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores, int muestras) throws InterruptedException {
+        return renderizar(escena, camara, ancho, alto, trabajadores, muestras, MUESTRAS_LUZ_PREDETERMINADAS);
+    }
+     
+    /**
+     * Renderiza la imagen en paralelo usando el número indicado de trabajadores y de muestras por pixel. Utiliza la cantidad indicada de muestras de luz.
+     *
+     * @throws InterruptedException si el hilo que espera los resultados es interrumpido.
+     */     
+     
+    public static Vector3[] renderizar(Escena escena, Camara camara, int ancho, int alto, int trabajadores, int muestras, int muestrasLuz) throws InterruptedException {
 
         if (trabajadores <= 0) {
             throw new IllegalArgumentException("El numero de trabajadores debe ser positivo.");
         }
 
         validarParametros(ancho, alto, muestras);
+        validarMuestrasLuz(muestrasLuz);
 
         Vector3[] pixeles = new Vector3[ancho * alto];
 
@@ -145,7 +232,7 @@ public class Renderizador {
 
             tareas.add(() -> {
                 for (int j = inicio; j < fin; j++) {
-                    calcularRenglon(escena, camara, pixeles, ancho, j, muestras);
+                    calcularRenglon(escena, camara, pixeles, ancho, j, muestras, muestrasLuz);
                 }
                 return null;
             });
@@ -180,9 +267,9 @@ public class Renderizador {
 
     // Calcula todos los pixeles de un renglon y los guarda en sus posiciones.
     private static void calcularRenglon(Escena escena, Camara camara,
-                                        Vector3[] pixeles, int ancho, int j, int muestras) {
+                                        Vector3[] pixeles, int ancho, int j, int muestras, int muestrasLuz) {
         for (int i = 0; i < ancho; i++) {
-            pixeles[j * ancho + i] = colorDePixel(escena, camara, i, j, muestras);
+            pixeles[j * ancho + i] = colorDePixel(escena, camara, i, j, muestras, muestrasLuz);
         }
     }
 
@@ -195,7 +282,7 @@ public class Renderizador {
     }
 
     // Calcular el color de un pixel usando varias muestras.
-    private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras) {
+    private static Vector3 colorDePixel(Escena escena, Camara camara, int i, int j, int muestras, int muestrasLuz) {
         Vector3 suma = new Vector3(0, 0, 0);
 
         int filas = Math.max(1, (int) Math.sqrt(muestras));
@@ -218,7 +305,7 @@ public class Renderizador {
 
                 Rayo rayo = camara.rayo(i, j, desplazamientoX, desplazamientoY);
 
-                Vector3 color = colorDeRayo(escena, rayo);
+                Vector3 color = colorDeRayo(escena, rayo, PROFUNDIDAD_MAXIMA, muestrasLuz);
 
                 suma = Vector3.sumar(suma, color);
 
@@ -237,6 +324,13 @@ public class Renderizador {
 
         if (muestras <= 0) {
             throw new IllegalArgumentException("La cantidad de muestras debe ser positiva.");
+        }
+    }
+    
+    // Comprueba que la cantidad de muestras de luz sea positiva.
+    private static void validarMuestrasLuz(int muestrasLuz) {
+        if (muestrasLuz <= 0) {
+            throw new IllegalArgumentException("La cantidad de muestras de luz debe ser positiva");
         }
     }
 }

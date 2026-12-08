@@ -177,6 +177,149 @@ public class RenderizadorTest {
       
         return Vector3.dividir(suma, contador);
     }
+    
+    // Prueba que comprueba que una luz completamente visible aporte iluminacion.
+    @Test
+    public void luzSinObstaculosAportaIluminacion() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Escena escena = new Escena(List.of(), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        double contribucion = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertTrue(contribucion > 0.0);
+    }
+    
+    // Prueba que comprueba que una esfera bloquee todos los rayos hacia la luz.
+    @Test
+    public void obstaculoBloqueaCompletamenteLaLuz() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Figura esfera = new Esfera(new Vector3(0, 0, 2.5), 1.0, new Vector3(1, 0, 0));
+        
+        Escena escena = new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        double contribucion = Renderizador.contribucionDeLuz(escena, impacto, luz);
+        
+        assertEquals(0.0, contribucion, E);
+    }
+    
+    // Prueba que comprueba que un obstaculo bloquee solamente parte de los rayos.
+    @Test
+    public void obstaculoProduceIluminacionParcial() {
+        Interseccion impacto = crearInterseccion();
+        
+        Luz luz = new Luz(new Vector3(0, 0, 5), 1.0, 1.0);
+        
+        Figura esfera = new Esfera(new Vector3(0, 0, 2.5), 0.2, new Vector3(1, 0, 0));
+        
+        Escena escena = new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.0);
+        
+        Escena escenaSinObstaculos = new Escena(List.of(), List.of(luz), new Vector3(0.6, 0.8,  1.0), 0.0);
+        
+        int muestrasLuz = 16;
+        
+        double contribucionCompleta = Renderizador.contribucionDeLuz(escenaSinObstaculos, impacto, luz, muestrasLuz);
+        double contribucionParcial = Renderizador.contribucionDeLuz(escena, impacto, luz, muestrasLuz);
+        
+        assertTrue(contribucionParcial > 0.0);
+        assertTrue(contribucionParcial < contribucionCompleta);
+    }
+    
+    // Prueba que comprueba que la cantidad de muestras de luz deba ser positiva.
+    @Test
+    public void cantidadDeMuestrasDeLuzDebeSerPositiva() throws InterruptedException {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, -1));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 0));
+            
+        assertThrows(IllegalArgumentException.class,
+            () -> Renderizador.renderizar(escena, camara, 4, 4, 2, 1, -1)); 
+    }
+    
+    // Prueba que comprueba que el renderizado secuencial permita indicar las muestras de luz.
+    @Test
+    public void renderizadoSecuencialAcepetaMuestrasDeLuz() {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] pixeles = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 64);
+        
+        assertEquals(16, pixeles.length);
+        
+        for (Vector3 pixel : pixeles) {
+            assertNotNull(pixel);
+        }
+    }
+    
+    // Prueba que comprueba que el renderizado paralelo y secuencial producen la misma imagen usando las mismas muestras de luz.
+    @Test
+    public void renderizadoParaleloCOnMuestrasDeLuzProduceLaMismaImagen() throws InterruptedException{
+        Escena escena = crearEscenaConLuz();
+        Camara camara= crearCamara(8, 8);
+        Vector3[] secuencial = Renderizador.renderizarSecuencial(escena, camara, 8, 8, 1, 64);
+        Vector3[] paralelo = Renderizador.renderizar(escena, camara, 8, 8, 4, 1, 64);
+        
+        assertEquals(secuencial.length, paralelo.length);
+        
+        for (int i = 0; i < secuencial.length; i++) {
+            assertEquals(secuencial[i].x(), paralelo[i].x(), E);
+            assertEquals(secuencial[i].y(), paralelo[i].y(), E);
+            assertEquals(secuencial[i].z(), paralelo[i].z(), E);
+        }
+    }
+    
+    // Prueba que comprueba que las versiones anteriores de lo métodos mantengan las 128 muestras de luz predeterminadas.
+    @Test
+    public void muestrasDeLuzPredeterminadasConservanElResultado() throws InterruptedException {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] secuencialPredeterminado = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1);
+        Vector3[] secuencialParametro = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 1);
+        Vector3[] paraleloPredeterminado = Renderizador.renderizar(escena, camara, 4, 4, 2, 1);
+        Vector3[] paraleloParametro = Renderizador.renderizar(escena, camara, 4, 4, 2, 1, 1);
+        
+        assertEquals(secuencialPredeterminado.length, secuencialParametro.length);
+        assertEquals(paraleloPredeterminado.length, paraleloParametro.length);
+        
+        for (int i = 0; i < secuencialPredeterminado.length; i++) {
+            assertEquals(secuencialPredeterminado[i].x(),secuencialParametro[i].x(), E);
+            assertEquals(secuencialPredeterminado[i].y(),secuencialParametro[i].y(), E);
+            assertEquals(secuencialPredeterminado[i].z(),secuencialParametro[i].z(), E);
+            
+            assertEquals(paraleloPredeterminado[i].x(),paraleloParametro[i].x(), E);
+            assertEquals(paraleloPredeterminado[i].y(),paraleloParametro[i].y(), E);
+            assertEquals(paraleloPredeterminado[i].z(),paraleloParametro[i].z(), E);
+        }
+    }
+    
+    // Prueba que comprueba que 1 es un valor válido para el número de muestras de luz
+    @Test
+    public void unaMuestraDeLuzEsValida() {
+        Escena escena = crearEscenaConLuz();
+        Camara camara = crearCamara(4, 4);
+        
+        Vector3[] pixeles = Renderizador.renderizarSecuencial(escena, camara, 4, 4, 1, 1);
+        
+        assertEquals(16, pixeles.length);
+        
+        for (Vector3 pixel: pixeles){
+            assertNotNull(pixel);
+        }
+    }
 
     private Escena crearEscena() {
         Figura esfera = new Esfera(
@@ -188,5 +331,18 @@ public class RenderizadorTest {
     private Camara crearCamara(int ancho, int alto) {
         return new Camara(
             new Vector3(0, 0, 0), new Vector3(0, 0, -1), 60, ancho, alto);
+    }
+    
+    private Interseccion crearInterseccion() {
+        return new Interseccion(new Vector3(0, 0, 0), new Vector3(0, 0, 1), 1.0, new Vector3(1, 1, 1));
+    }
+    
+    // Método axuiliar que crear una escena con una esfera y una luz de área.
+    private Escena crearEscenaConLuz() {
+        Figura esfera = new Esfera( new Vector3(0, 0, -3), 1, new Vector3(0.9, 0.3, 0.2));
+        
+        Luz luz = new Luz(new Vector3(0, 0, 0), 1.0, 0.5);
+        
+        return new Escena(List.of(esfera), List.of(luz), new Vector3(0.6, 0.8, 1.0), 0.1);
     }
 }

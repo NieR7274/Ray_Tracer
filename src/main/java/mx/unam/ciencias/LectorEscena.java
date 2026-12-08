@@ -94,7 +94,19 @@ public class LectorEscena {
             if (intensidad < 0) {
                 throw new IllegalArgumentException("La intensidad de una luz no puede ser negativa.");
             }
-            luces.add(new Luz(luzPosicion, intensidad));
+            
+            // El radio es opcional. Si no se indica, se considera como una luz puntual.
+            double radio = 0.0;
+            
+            if (datosLuz.has("radio")) {
+                radio = numero(datosLuz, "radio");
+            }
+            
+            if (radio < 0) {
+                throw new IllegalArgumentException("El radio de una luz no puede ser negativo.");
+            }
+            
+            luces.add(new Luz(luzPosicion, intensidad, radio));
         }
 
         // Figuras: esfera y plano.
@@ -115,6 +127,19 @@ public class LectorEscena {
                 throw new IllegalArgumentException("La reflexion de un objeto debe estar entre 0 y 1.");
             }
 
+            // Campos opcionales de refraccion (vidrio, agua): transparencia e indice de refraccion
+            double transparencia = numeroOpcional(datosObjeto, "transparencia", 0.0);
+            double indiceRefraccion = numeroOpcional(datosObjeto, "indice_refraccion", 1.5);
+            if (transparencia < 0 || transparencia > 1) {
+                throw new IllegalArgumentException("La transparencia de un objeto debe estar entre 0 y 1.");
+            }
+            if (indiceRefraccion < 1) {
+                throw new IllegalArgumentException("El indice de refraccion debe ser al menos 1.");
+            }
+            if (reflexion + transparencia > 1) {
+                throw new IllegalArgumentException("La reflexion y la transparencia no pueden sumar mas de 1.");
+            }
+
             switch (tipo) {
                 case "esfera": {
                     Vector3 centro = vector(datosObjeto, "centro");
@@ -122,7 +147,7 @@ public class LectorEscena {
                     if (radio <= 0) {
                         throw new IllegalArgumentException("El radio de una esfera debe ser positivo.");
                     }
-                    figuras.add(new Esfera(centro, radio, color, reflexion));
+                    figuras.add(new Esfera(centro, radio, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 case "plano": {
@@ -132,6 +157,35 @@ public class LectorEscena {
                         throw new IllegalArgumentException("La normal de un plano no puede ser nula.");
                     }
                     figuras.add(new Plano(punto, normal, color, reflexion));
+                    break;
+                }
+                case "cubo": {
+                    Vector3 centro = vector(datosObjeto, "centro");
+                    double longitudLado = numero(datosObjeto, "longitud_lado");
+                    if (longitudLado <= 0) {
+                        throw new IllegalArgumentException("La longitud del lado de un cubo debe ser positiva.");
+                    }
+                    figuras.add(new Cubo(centro, longitudLado, color, reflexion, transparencia, indiceRefraccion));
+                    break;
+                }
+                case "triangulo": {
+                    Vector3 verticeA = vector(datosObjeto, "vertice_a");
+                    Vector3 verticeB = vector(datosObjeto, "vertice_b");
+                    Vector3 verticeC = vector(datosObjeto, "vertice_c");
+                    figuras.add(new Triangulo(verticeA, verticeB, verticeC, color, reflexion, transparencia, indiceRefraccion));
+                    break;
+                }
+                case "cilindro": {
+                    Vector3 centroBase = vector(datosObjeto, "centroBase");
+                    double radio = numero(datosObjeto, "radio");
+                    double altura = numero(datosObjeto, "altura");
+                    if (radio <= 0) {
+                        throw new IllegalArgumentException("El radio de un cilindro debe ser positivo.");
+                    }
+                    if (altura <= 0) {
+                        throw new IllegalArgumentException("La altura de un cilindro debe ser positiva.");
+                    }
+                    figuras.add(new Cilindro(centroBase, radio, altura, color, reflexion, transparencia, indiceRefraccion));
                     break;
                 }
                 default:
