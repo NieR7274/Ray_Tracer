@@ -74,7 +74,7 @@ java -jar target/raytracer.jar escenas/Json/escena1.json escenas/ppn/esena1multi
 ```
 
 ### 2. Sombras suaves
-En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo opcional `"radio"`. Si `"radio"` es `0` o no se escribe, la luz se comporta como una luz puntual normal con sombras duras. Ademas, se puede controlar la cantidad de muestras de luz desde la terminal con `--muestras-luz <numero>`:
+En cualquier luz dentro del arreglo `"luces"` del JSON se puede agregar el campo opcional `"radio"`. Si `"radio"` es `0` o no se escribe, la luz se comporta como una luz puntual normal con sombras duras. Ademas, se puede controlar la cantidad de muestras de luz desde la terminal con `--muestras-luz <numero>` (por defecto es `1`, sin sombras suaves):
 
 ```json
 "luces": [
