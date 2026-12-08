@@ -9,8 +9,11 @@ public class Cubo implements Figura {
     private final Vector3 esquinaMaxima;
     private final Vector3 color;
     private final double reflexion;
+    private final double transparencia;
+    private final double indiceRefraccion;
 
-    public Cubo(Vector3 centro, double longitudLado, Vector3 color, double reflexion) {
+    public Cubo(Vector3 centro, double longitudLado, Vector3 color, double reflexion,
+                double transparencia, double indiceRefraccion) {
         if (longitudLado <= 0) {
             throw new IllegalArgumentException("La longitud del lado del cubo debe ser mayor a cero");
         }
@@ -27,6 +30,13 @@ public class Cubo implements Figura {
         );
         this.color = color;
         this.reflexion = reflexion;
+        this.transparencia = transparencia;
+        this.indiceRefraccion = indiceRefraccion;
+    }
+
+    // Cubo con reflexion pero sin transparencia
+    public Cubo(Vector3 centro, double longitudLado, Vector3 color, double reflexion) {
+        this(centro, longitudLado, color, reflexion, 0.0, 1.0);
     }
 
     // Cubo sin reflexion
@@ -103,7 +113,8 @@ public class Cubo implements Figura {
         Vector3 normalSuperficie = calcularNormalSuperficie(puntoInterseccion);
         Vector3 normalFinal = impactoDesdeAdentro ? normalSuperficie.negar() : normalSuperficie;
 
-        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion));
+        return Optional.of(new Interseccion(puntoInterseccion, normalFinal, distanciaImpacto, color, reflexion,
+                transparencia, indiceRefraccion, !impactoDesdeAdentro));
     }
 
     private Vector3 calcularNormalSuperficie(Vector3 punto) {

@@ -7,14 +7,27 @@ public class Interseccion {
     private final double t;
     private final Vector3 color;
     private final double reflexion;
+    private final double transparencia;
+    private final double indiceRefraccion;
+    private final boolean exterior;
 
-    // Constructor principal: incluye cuanto refleja la superficie (0 = mate, 1 = espejo)
-    public Interseccion(Vector3 punto, Vector3 normal, double t, Vector3 color, double reflexion) {
+    // Constructor completo: incluye reflexion, transparencia (refraccion) e indice de refraccion
+    public Interseccion(Vector3 punto, Vector3 normal, double t, Vector3 color,
+                        double reflexion, double transparencia,
+                        double indiceRefraccion, boolean exterior) {
         this.punto = punto;
         this.normal = normal;
         this.t = t;
         this.color = color;
         this.reflexion = reflexion;
+        this.transparencia = transparencia;
+        this.indiceRefraccion = indiceRefraccion;
+        this.exterior = exterior;
+    }
+
+    // Constructor para superficies que reflejan pero no son transparentes (0 = mate, 1 = espejo)
+    public Interseccion(Vector3 punto, Vector3 normal, double t, Vector3 color, double reflexion) {
+        this(punto, normal, t, color, reflexion, 0.0, 1.0, true);
     }
 
     // Constructor para superficies que no reflejan (conserva el comportamiento anterior)
@@ -45,5 +58,20 @@ public class Interseccion {
     // Que tanto refleja la figura golpeada: 0 = mate, 1 = espejo perfecto
     public double reflexion() {
         return reflexion;
+    }
+
+    // Que tanta luz deja pasar la figura golpeada: 0 = opaca, 1 = totalmente transparente
+    public double transparencia() {
+        return transparencia;
+    }
+
+    // Indice de refraccion del material (aire = 1.0, agua = 1.33, vidrio = 1.5)
+    public double indiceRefraccion() {
+        return indiceRefraccion;
+    }
+
+    // true si el rayo golpeo la superficie desde afuera del objeto, false si desde adentro
+    public boolean exterior() {
+        return exterior;
     }
 }
