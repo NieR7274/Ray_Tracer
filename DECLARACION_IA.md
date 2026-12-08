@@ -4,11 +4,6 @@
 **Integrantes: Jaimez Martinez Oscar Adolfo, Laguna Mancilla Jorge Guadalupe, Lopez Cruz Angel Aaron, Lugo Rosete Gabriel**
 **Fecha: 07-12-2026**
 
-> Esta declaración es obligatoria en toda tarea, práctica y en el proyecto final.
-> **No da ni quita puntos**: es un reporte adicional que se revisa aparte y se
-> devuelve con comentarios. **No se evalúa cuánta IA usaron**, sino si pueden
-> dar cuenta de lo que entregaron.
-
 ---
 
 ## 0. ¿Se usó IA en esta actividad?
@@ -21,7 +16,7 @@
 ## 1. Herramienta(s) utilizada(s)
 
 | Herramienta | Versión o modelo, si lo saben |
-|---|---|
+|MathGPT|GPT-4o|
 | ChatGPT | GPT-6 Luna |
 | Claude (Anthropic) | [confirma el modelo que ves en la app; Claude Sonnet 5.5] |
 
@@ -35,7 +30,7 @@ Se uso Copilot.
 ## 2. Objetivo del uso
 
 | Para qué la usamos | En qué parte del entregable |
-|---|---|
+|Cálculo de coordenadas y colores para las 3 escenas de prueba obligatorias.|`escenas/escena1.json`, `escenas/escena2.json` y `escenas/escena3.json`.|
 |Para entender la configuración del proyecto con Maven, la estructura del pom.xml y como usar bibliotecas externas en él |pom.xml|
 |Para entender cómo funciona Gson, el como leer archivos JSON y poder usarlo para obtener propiedades y convertir los datos en objetos de las clases |LectorEscena.java|
 |Para entender cómo integrar la lectura de una escena desde un archivo JSON en Main.java |Main.java|
@@ -49,15 +44,15 @@ Se uso Copilot.
 |(Claude) Para diseñar una escena de ejemplo con una esfera de vidrio |escenas/Json, escenas/ppm y escenas/Png (vidrio) |
 |(Claude) Para saber hacia qué rama abrir el pull request de la feature (`develop` en vez de `main`) |Pull request de feature/refraccion |
 
-> Sean específicos. *"Para la tarea"* no dice nada.
-> *"Para generar las pruebas de `minimo_de_llaves`"* sí.
-
 ---
 
 ## 3. Prompts principales
 
 Textuales, tal como los escribieron. No los limpien ni los reescriban.
 
+```
+Podrias darme ejemplos de ajustes de coordenada, sombras y colores para generar escenas con esferas y proyecciones de luz desde diversos angulos
+```
 ```
 Explicame el código actual, como funciona un raytracer, que se tiene actualemente en el programa, que hace cada clase y función.
 ```
@@ -114,7 +109,8 @@ cabe mencionar que las escenas las estan guardando en 'foto'
 **Éste es el punto que más pesa.**
 
 | Qué produjo la herramienta | ¿Aceptado, modificado o descartado? | Por qué | Dónde quedó (archivo / commit) |
-|---|---|---|---|
+|Composición geométrica de 3 esferas sobre un plano para `escena1.json` con una fuente de luz.|Aceptado|Dejo que se verificara el funcionamiento del modeloy la proyeccion de las sombras sin sobrecargar el calculo inicial|`escenas/escena1.json`|
+|Escena inicial con fondo blanco y objetos muy cercanos| Descartado | El fondo claro saturaba el calculo y el volumen visaul|`escenas/escena3.json`|
 |Explicaciones sobre el funcionameinto de Maven, el archivo pom.xml y las dependencias. |Se usó como una guía para poder aprender como funcionaban estos elementos y así poder usarlos de forma correcta |Porque me permitió el enteneder para qué sirve Maven, cómo se declaran las dependencias, cómo se usa e implementa Gson para archivos JSON |pom.xml |
 |Explicaciones y ejemplos sobre Gson, la lectura de objetos JSON y cómo acceder a sus propiedades |Fue adaptado a nuestro caso y el uso que requeríamos |Usé las explicaciones dadas por la IA para poder implementar la lectura de los datos de la escena. Los ejemplos tuvieron que ser adaptados a los nombres y propiedades del JSON que eran requeridas para el proyecto, al igual que para las clases que ya existían en el proyecto. |LectorEscena.java |
 |Propuestas e ideas para implementar la lectura de la escena y utilizarla desde Main |Fueron adaptadas sus ideas, se usaron como base, pero se agregaron y modificaron cosas adicionales necesarias |Ya que era necesario separar la responsabilidad de leer y validar el archivo JSON de la responsabilidad de hacer el renderizado, se agregaron manejos de errores como cuando el archivo no existe o el JSON está mal formado o faltan propiedades obligatorias, así es que a pesar de dar una base para implementar el json y su lectura en el Main fueron necesarios cambios para asegurarse que funcionara de forma correcta y funcionara con lo que ya teníamos |LectorEscena.java y Main.java |
@@ -138,21 +134,12 @@ cabe mencionar que las escenas las estan guardando en 'foto'
 
 Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
-| | |
-|---|---|
-| ¿Qué encontró la herramienta que ustedes **no** habían notado? | |
-| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | |
-
-> La segunda es la que más nos interesa. Una herramienta suele no señalar la
-> duplicación de código, porque el programa funciona igual. Ustedes ya saben
-> por qué eso sí importa.
->
-> Si no usaron IA para el análisis, escriban *"no aplica"*.
+*"no aplica"*
 
 ### 4.2 ¿Cómo verificaron que lo que incorporaron era correcto?
 
-Verificamos lo que incorporamos con pruebas unitarias, compilaciones, ejecutar el programa y observar y revisar los resultados
-
+* Se verificó ejecutando el renderizador sobre cada archivo JSON, inspeccionando visualmente los archivos PPm.
+* Verificamos lo que incorporamos con pruebas unitarias, compilaciones, ejecutar el programa y observar y revisar los resultados
 * Para la lectura de escenas: probamos archivos JSON tanto válidos como inválidos, archivos inexistentes y casos donde faltaban propiedades obligatorias. Usamos las pruebas de LectorEscenaTest.java y verificamos que se produjeron los resultados y errores esperados.
 * Para la paralelización: ejecutamos el renderizador usando distintos números de trabajadores y revisamos que se generara la imagen. También revisamos como se obtenían y eran los resultados de las tareas, además mantuvimos la forma secuencial para poder comparar y verificar la paralelización.
 * Para el multimuestreo: comparamos los resultados del renderizado con distintas cantidades de muestras por pixel y ver como cambiaba la imagen, al igual que pruebas unitarias sobre el multimuestreo.
@@ -169,6 +156,7 @@ Verificamos lo que incorporamos con pruebas unitarias, compilaciones, ejecutar e
 
 ### 5.1 ¿Qué limitación concreta observaron **en esta actividad**?
 
+La herramienta no cuenta con motor grafico entonces se tenia que compilar y revisar por cuenta propia.
 Una limitación que pudimos observar es que las propuestas de código de la IA no siempre tomaban en cuenta decisiones anteriores en nuestro proyecto. Por ejemplo, al modificar el muestreo de las luces de área, algunas pruebas que sugería asumían que los puntos se distribuían sobre un plano específico pero como era necesario considerar la orientación del disco, esas pruebas no representaban correctamente el comportameinto esperado. También podía recomendar cambios como el modelo usado para las sombras suaves a uno aleatorio que no considerabamos el mejor al no ser determinista y complicando las pruebas, por lo que muchas veces podía intentar complicar algunas de las implementaciones a pesar de estar haciendo nostros un raytracer simple.
 
 **Sobre el aporte de refracción**: al principio Claude dio los cambios como fragmentos de código sueltos. No pudo ejecutar las pruebas de lectura de JSON (no tenía Gson en su entorno), por lo que esas solo se comprobaron al correrlas en nuestra computadora. Con el índice de refracción en 1.0 la aproximación de Schlick deja un reflejo mínimo en ángulos grandes, por eso una prueba tiene tolerancia de 1e-3 y no es exacta. Por último, las sombras siguen tratando el vidrio como opaco (`hayObstaculo` no sabe de transparencia); esa limitación quedó sin resolver y documentada en el README.
@@ -189,7 +177,7 @@ Trabajar en cambios más pequeños a la vez, tener un entendimiento y conocimien
 > independientemente de las herramientas que hayamos utilizado.
 
 | Nombre | Número de cuenta |
-|---|---|
+|Jorge Guadalupe Mancilla Laguna | 321258403 |
 |Gabriel Lugo Rosete|323017523 |
 |Angel Aaron Lopez Cruz|426006422 |
 |Jaimez Martinez Oscar Adolfo|322156120 |
